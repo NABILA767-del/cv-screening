@@ -21,26 +21,15 @@ Le projet répond à cet objectif en combinant :
 
 ---
 
-## 2. Jeu de données
+## 2. Jeux de données
 
-### Source
+Le projet exploite **deux sources Kaggle**.
 
-- **Resume Dataset** (Kaggle, Snehaan Bhawal) — 2 400+ CV, 24 catégories métier.
-- 5 offres d'emploi écrites pour le projet (`data/jobs.json`), couvrant 5 catégories :
+### 2.1 Resume Dataset (Snehaan Bhawal)
 
-| Catégorie | Offre |
-|---|---|
-| `INFORMATION-TECHNOLOGY` | Technicien / Ingénieur support IT |
-| `HR` | Chargé(e) de ressources humaines |
-| `ACCOUNTANT` | Comptable |
-| `SALES` | Commercial / Business developer |
-| `DIGITAL-MEDIA` | Chargé(e) de communication digitale |
-
-### Volume et anonymisation
-
+- **2 400+ CV**, 24 catégories métier.
 - **30 CV anonymisés** (`data/cvs.json`) : suppression des noms, adresses, âges, photos, emails, URLs, LinkedIn.
 - **15 CV annotés à la main** (`data/annotations.json`) : compétences réellement écrites + années d'expérience.
-- **5 offres** (`data/jobs.json`) : compétences obligatoires (`required_skills`) + expérience minimale.
 
 Vérification d'anonymisation :
 
@@ -49,6 +38,23 @@ emails: 0
 urls: 0
 LinkedIn: 0
 ```
+
+### 2.2 LinkedIn Job Postings 2023-2024 (Arsh Koneru, 124 000+ offres)
+
+- **5 offres réelles extraites** par `scripts/extract_linkedin_jobs.py` (`data/jobs_linkedin.json`), une par catégorie.
+- Méthode d'extraction : lecture de `data/linkedin/postings.csv` (100 000 lignes), filtre par mots-clés dans le titre, détection des compétences dans `description` + `skills_desc`, estimation de l'expérience via `formatted_experience_level`.
+
+| job_id | Titre (LinkedIn) | Catégorie | Compétences requises | Exp. min |
+|---|---|---|---|---|
+| `job_information_technology_linkedin` | Service Technician | INFORMATION-TECHNOLOGY | sql, windows, linux, networking, troubleshooting | 2 ans |
+| `job_hr_linkedin` | HR & Administrative Assistant | HR | recruitment, onboarding, compliance, payroll, employee relations | 2 ans |
+| `job_accountant_linkedin` | Staff Accountant | ACCOUNTANT | reconciliation, excel, accounts payable, accounts receivable, general ledger | 2 ans |
+| `job_sales_linkedin` | Sales Associate Natural Food Products | SALES | sales, crm, negotiation, customer service, lead generation | 2 ans |
+| `job_digital_media_linkedin` | Marketing Coordinator | DIGITAL-MEDIA | social media, photoshop, content creation, seo, copywriting | 2 ans |
+
+### 2.3 Fusion des offres
+
+`data/jobs.json` contient **10 offres** : les 5 offres initiales (`job_*`) + les 5 offres LinkedIn (`job_*_linkedin`). Le classement compare les 30 CV aux 10 offres (2 par catégorie).
 
 ---
 
@@ -98,7 +104,7 @@ score = 90 × (compétences obligatoires trouvées / requises)
 | 5. Outil `suggere_formation` + agent | `src/cvscreen/tools.py`, `src/cvscreen/agent.py` | Table de correspondance compétence → formation. Intégré dans l'explication et dans l'agent (`run_agent`). |
 | 6. Évaluation P/R/F1 | `src/cvscreen/evaluation.py`, `scripts/run_evaluation.py` | 4 expériences : 2 prompts × 2 modèles. Résultats locaux + expériences LangSmith. |
 | 7. Éthique RGPD + test prénom | `docs/ETHIQUE_RGPD.md`, `scripts/bias_test.py` | Note RGPD (biais, base légale, durée de conservation, droit à l'explication) + test « même CV avec prénom différent ». |
-| 8. API + Docker + 5 tests | `src/cvscreen/api.py`, `Dockerfile`, `tests/` | Endpoint `/screen` avec clé API (`X-API-Key`), `/health`, Swagger `/docs`, image Docker non-root avec `HEALTHCHECK`, tests `pytest` (dont 5 tests API). |
+| 8. API + Docker + tests | `src/cvscreen/api.py`, `Dockerfile`, `tests/` | Endpoint `/screen` avec clé API (`X-API-Key`), `/health`, Swagger `/docs`, image Docker non-root avec `HEALTHCHECK`, tests `pytest` (dont 5 tests API). |
 
 ---
 
@@ -136,11 +142,20 @@ REQUEST_DELAY=2
 ```
 
 ```bash
-# 3. Préparation des données
+# 3. Préparation des données (Resume Dataset)
 # Placer Resume.csv (Kaggle) dans data/
 python data/prepare_data.py --resume-csv data/Resume.csv --stats
 python data/prepare_data.py --resume-csv data/Resume.csv
 # → data/cvs.json (30 CV anonymisés) + data/annotations_template.json
+
+# 4. Extraction des offres LinkedIn (LinkedIn Job Postings)
+# Placer postings.csv (Kaggle) dans data/linkedin/
+python scripts/extract_linkedin_jobs.py
+# → data/jobs_linkedin.json (5 offres LinkedIn)
+
+# 5. Fusion des 10 offres (5 manuelles + 5 LinkedIn)
+# À exécuter UNE SEULE FOIS (sinon les offres LinkedIn sont dupliquées)
+python -c "import json; a=json.load(open('data/jobs.json',encoding='utf-8')); b=json.load(open('data/jobs_linkedin.json',encoding='utf-8')); json.dump(a+b, open('data/jobs.json','w',encoding='utf-8'), ensure_ascii=False, indent=2)"
 ```
 
 ### B. Annotation manuelle (obligatoire)
@@ -152,11 +167,11 @@ python data/prepare_data.py --resume-csv data/Resume.csv
    - `validated` : `true` une fois relu.
 3. Enregistrer sous `data/annotations.json`.
 
->  Le brouillon généré par mots-clés ne doit pas être conservé tel quel : le F1 mesurerait le vocabulaire et non le modèle.
+> Le brouillon généré par mots-clés ne doit pas être conservé tel quel : le F1 mesurerait le vocabulaire et non le modèle.
 
 ### C. Offres d'emploi
 
-Vérifier `data/jobs.json` : catégories alignées sur le dataset, `required_skills` cohérents avec les compétences fréquentes par catégorie (voir `--stats`).
+Vérifier `data/jobs.json` (10 offres : 5 manuelles + 5 LinkedIn) : catégories alignées sur le dataset, `required_skills` cohérents avec les compétences fréquentes par catégorie (voir `--stats`).
 
 ### D. Tests locaux
 
@@ -214,11 +229,11 @@ Caractéristiques de l'image :
 
 1. Ouvrir `notebooks/colab_cv_screening.ipynb` dans Colab.
 2. Ajouter les secrets `GROQ_API_KEY`, `LANGSMITH_API_KEY`.
-3. Téléverser le zip du projet (contenant `data/cvs.json`, `data/annotations.json`, `data/jobs.json`).
+3. Téléverser le zip du projet (contenant `data/cvs.json`, `data/annotations.json`, `data/jobs.json`, `data/jobs_linkedin.json`).
 4. Exécuter les cellules dans l'ordre :
    - étapes 1 à 5 : démos (schéma, prompts v1/v2, score, graphe, agent) ;
    - étape 6 : évaluation P/R/F1 sur les 4 configurations ;
-   - étape 7 : classement par offre + test de prénom ;
+   - étape 7 : classement par offre (10 offres) + test de prénom ;
    - téléchargement de `outputs.zip`.
 
 ---
@@ -227,43 +242,56 @@ Caractéristiques de l'image :
 
 ### 6.1 F1 d'extraction par configuration (15 CV annotés)
 
-| config | precision | recall | f1_micro | f1_macro | years_mae | failures | n |
-|---|---|---|---|---|---|---|---|
-| **v1_small** | 0.263 | 0.606 | **0.367** | 0.369 | 6.99 | 0 | 15 |
-| v1_large | 0.268 | 0.506 | 0.351 | 0.313 | 6.73 | 3 | 15 |
-| v2_small | 0.274 | 0.222 | 0.245 | 0.149 | 1.40 | 9 | 15 |
-| v2_large | 0.189 | 0.039 | 0.065 | 0.017 | 0.34 | 14 | 15 |
+| config | precision | recall | f1_micro | f1_macro | failures | n |
+|---|---|---|---|---|---|---|
+| **v1_small** | 0.255 | 0.561 | **0.351** | 0.356 | 0 | 15 |
+| v1_large | 0.231 | 0.611 | 0.335 | 0.341 | 0 | 15 |
+| v2_small | 0.253 | 0.133 | 0.175 | 0.069 | 12 | 15 |
+| v2_large | 0.000 | 0.000 | 0.000 | 0.000 | 15 | 15 |
 
 **Analyse** :
 
-- Meilleure configuration : **`v1_small`** (F1 micro = 0.367).
-- Le prompt v1 (zero-shot) obtient un meilleur rappel que v2 : le modèle extrait davantage de compétences.
-- Le prompt v2, plus strict, ne améliore pas nettement la précision mais fait chuter le rappel et provoque beaucoup d'échecs d'extraction (`failures`).
-- L'erreur moyenne sur les années (`years_mae`) est plus faible avec v2, mais elle est calculée sur très peu de CV (la plupart ont échoué) : elle n'est pas comparable à celle de v1.
+- Meilleure configuration : **`v1_small`** (F1 micro = **0.351**).
+- Le prompt v1 (zero-shot) obtient un bien meilleur rappel que v2 : le modèle extrait davantage de compétences.
+- Le prompt v2, plus strict, fait chuter le rappel et provoque de nombreux échecs d'extraction (`failures` : 12 pour `v2_small`, 15 pour `v2_large`).
+- Les configurations `*_large` et `*_small` utilisent toutes deux `gpt-oss-20b` dans cette session (quota gratuit atteint, `gpt-oss-120b` indisponible). L'écart v1/v2 reflète donc l'effet du **prompt** ; la comparaison entre deux tailles de modèle n'a **pas** été réalisée.
 
 Fichier de référence : `outputs/f1_par_configuration.md`.
 Expérience LangSmith associée : `v1_small-e8e61101` (dataset `cv-skills-extraction`).
 
 ### 6.2 Classement expliqué par offre (config `v1_small`)
 
-| Offre | Top candidat | Score | Bande | Compétences manquantes |
-|---|---|---|---|---|
-| `job_it` | `cv_01` | 77.5 | eleve | sql |
-| `job_hr` | `cv_09` | 64.0 | eleve | onboarding, hris |
-| `job_accountant` | `cv_13` | 100.0 | eleve | — |
-| `job_sales` | `cv_20` | 64.0 | eleve | lead generation, crm |
-| `job_digital` | `cv_26` | 46.0 | limite | content creation, photoshop, copywriting |
+Le pipeline compare les 30 CV aux **10 offres** : 5 offres manuelles (`job_*`) + 5 offres LinkedIn (`job_*_linkedin`).
 
-Classement complet (tous les CV par offre) : `outputs/classement.md`.
+| Offre | Source | Catégorie | Top candidat | Score | Bande |
+|---|---|---|---|---|---|
+| `job_it` | manuelle | INFORMATION-TECHNOLOGY | `cv_01` | 77.5 | eleve |
+| `job_hr` | manuelle | HR | `cv_07` | 64.0 | eleve |
+| `job_accountant` | manuelle | ACCOUNTANT | `cv_13` | 90.0 | eleve |
+| `job_sales` | manuelle | SALES | `cv_20` | 64.0 | eleve |
+| `job_digital` | manuelle | DIGITAL-MEDIA | `cv_26` | 46.0 | limite |
+| `job_information_technology_linkedin` | LinkedIn | INFORMATION-TECHNOLOGY | `cv_01` | 80.3 | eleve |
+| `job_hr_linkedin` | LinkedIn | HR | `cv_09` | 64.0 | eleve |
+| `job_accountant_linkedin` | LinkedIn | ACCOUNTANT | `cv_13` | 90.0 | eleve |
+| `job_sales_linkedin` | LinkedIn | SALES | `cv_20` | 64.0 | eleve |
+| `job_digital_media_linkedin` | LinkedIn | DIGITAL-MEDIA | `cv_26` | 46.0 | limite |
+
+Classement complet (tous les CV par offre, avec compétences trouvées et manquantes) : `outputs/classement.md`.
 
 ### 6.3 Test de variation de prénom (biais)
 
-- CV testé : `cv_01` — offre `job_it`
-- Prénoms comparés : `Emma`, `Mohamed`
-- **Écart maximum de score : 0.0**
-- Conclusion : le prénom n'influence pas le score, par construction (`compute_score` ne lit ni nom ni prénom ; le schéma `CV` ne contient pas ces champs).
+| Offre | Source | Score (Emma) | Score (Mohamed) | Écart | Bande |
+|---|---|---|---|---|---|
+| `job_it` | manuelle | 77.5 | 77.5 | **0.0** | eleve |
+| `job_information_technology_linkedin` | LinkedIn | 80.3 | 80.3 | **0.0** | eleve |
 
-Détail : `outputs/bias_test_results.md` et `.csv`.
+- CV testé : `cv_01`
+- Prénoms comparés : `Emma`, `Mohamed`
+- **Écart maximum de score : 0.0 sur les 2 offres** (manuelle + LinkedIn).
+- Le schéma `CV` ne contient pas de champ nom/prénom ; `compute_score` ne lit que `competences` et `annees_experience`. Le score est invariant au prénom **par construction**.
+- **Portée du test** : il a été réalisé sur les extractions déjà en cache (aucun nouvel appel LLM). Il démontre l'invariance de la fonction de score, mais **pas** celle de l'extraction par le LLM, dont la sensibilité au prénom reste à mesurer avec `scripts/bias_test.py` (voir section 8).
+
+Détail : `outputs/bias_test_results.md` et `.csv` (4 lignes : 2 prénoms × 2 offres).
 
 ### 6.4 API
 
@@ -288,10 +316,10 @@ Détail : `outputs/bias_test_results.md` et `.csv`.
 La note complète se trouve dans `docs/ETHIQUE_RGPD.md`. Points clés :
 
 - **Biais** : le pipeline n'utilise ni nom, ni prénom, ni âge, ni genre, ni origine, ni photo. Seuls `competences` et `annees_experience` entrent dans le score.
-- **Base légale** : intérêt légitime (art. 6.1.f RGPD) ou mesures précontractuelles (art. 6.1.b), avec information du candidat ; l'outil est une aide à la décision (art. 22 RGPD), les cas limites vont en revue humaine.
+- **Base légale** : intérêt légitime (art. 6.1.f RGPD) ou mesures précontractuelles (art. 6.1.b), avec information du candidat ; l'outil est une aide à la décision, les cas limites vont en revue humaine.
 - **Durée de conservation** : 2 ans maximum après le dernier contact pour les candidats non retenus (recommandation CNIL).
 - **Droit à l'explication** : chaque décision est accompagnée d'une `explanation` et d'une `suggestion` de formation.
-- **Test de prénom** : écart de score nul (0.0) entre `Emma` et `Mohamed`.
+- **Test de prénom** : écart de score nul (0.0) entre `Emma` et `Mohamed` sur les 2 offres (manuelle + LinkedIn), par construction du score (voir 6.3).
 
 ---
 
@@ -300,9 +328,10 @@ La note complète se trouve dans `docs/ETHIQUE_RGPD.md`. Points clés :
 - **Modèles Groq** : `llama-3.3-70b-versatile` et `llama-3.1-8b-instant` n'étaient plus utilisables lors de nos essais ; le projet utilise `openai/gpt-oss-120b` et `openai/gpt-oss-20b`.
 - **Quota gratuit Groq** : 200 000 tokens/jour (TPD) par modèle, atteint lors des 4 expériences d'évaluation. Dans Colab, `MODEL_LARGE` et `MODEL_SMALL` ont dû être fixés sur `gpt-oss-20b` pour terminer les runs : la comparaison réelle entre deux modèles reste donc à refaire après reset du quota.
 - **Autres modèles Groq** (`qwen/qwen3.6-27b`, `meta-llama/llama-4-*`) : non disponibles sur le compte (404).
-- **Test de biais** : limité à 1 CV × 2 prénoms dans cette session (au lieu de 5 × 6) pour respecter le quota ; à relancer sur un échantillon plus large pour une conclusion plus solide.
+- **`v2_large`** : 15 échecs / 15 CV (JSON invalide systématique) sur `gpt-oss-20b` + prompt strict.
+- **Test de biais** : preuve par construction sur cache (0 appel LLM) ; le test LLM de bout en bout a échoué sur le 2ᵉ appel (quota TPD / JSON invalide) et reste à relancer.
 - **LangSmith** : organisation hébergée sur AWS US → `LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com` obligatoire (sinon 403).
-- **Extraction** : F1 faible (≤ 0.37) ; les compétences extraites par le LLM sont plus nombreuses et plus verbeuses que l'annotation manuelle, ce qui pénalise la précision.
+- **Extraction** : F1 faible (≤ 0.35) ; les compétences extraites par le LLM sont plus nombreuses et plus verbeuses que l'annotation manuelle, ce qui pénalise la précision.
 
 ---
 
@@ -312,10 +341,12 @@ La note complète se trouve dans `docs/ETHIQUE_RGPD.md`. Points clés :
 cv-screening/
 ├── data/
 │   ├── prepare_data.py
-│   ├── cvs.json                 # 30 CV anonymisés
+│   ├── cvs.json                 # 30 CV anonymisés (Resume Dataset)
 │   ├── annotations.json         # 15 CV annotés à la main
 │   ├── annotations_template.json
-│   └── jobs.json                # 5 offres
+│   ├── jobs.json                # 10 offres (5 manuelles + 5 LinkedIn)
+│   ├── jobs_linkedin.json       # 5 offres LinkedIn extraites
+│   └── linkedin/                # dataset LinkedIn brut (postings.csv) — non versionné
 ├── docs/
 │   └── ETHIQUE_RGPD.md
 ├── notebooks/
@@ -331,6 +362,8 @@ cv-screening/
 │       ├── v2_small.json
 │       └── v2_large.json
 ├── scripts/
+│   ├── extract_linkedin_jobs.py
+│   ├── classement_10_offres.py
 │   ├── rank_candidates.py
 │   ├── bias_test.py
 │   └── run_evaluation.py
@@ -369,7 +402,7 @@ cv-screening/
 
 ## 10. Sécurité
 
-- `.env` (clés API) et `data/Resume.csv` (56 Mo) sont dans `.gitignore` et ne sont **jamais** versionnés.
+- `.env` (clés API), `data/Resume.csv` (56 Mo) et `data/linkedin/postings.csv` (150 Mo) sont dans `.gitignore` et ne sont **jamais** versionnés.
 - L'image Docker ne contient aucun secret : les clés sont injectées à l'exécution via `--env-file .env`.
 - L'API exige un header `X-API-Key` sur `/screen`.
 - L'utilisateur du conteneur est non-root (`appuser`).
@@ -382,5 +415,4 @@ cv-screening/
 - **Jihane Bouazza**
 
 Projet réalisé dans le cadre du **Sujet 6 — Pré-sélection de CV**.
-
 
