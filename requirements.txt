@@ -1,0 +1,12 @@
+# Exécution (API + pipeline)
+pydantic>=2.5
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-dotenv>=1.0
+langchain-core>=0.3
+langchain-groq>=0.2
+langgraph>=0.4
+langsmith>=0.3
+# Optionnel : autre fournisseur de LLM
+# langchain-openai>=0.2
+# langchain-google-genai>=2.0

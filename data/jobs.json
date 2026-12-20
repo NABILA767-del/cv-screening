@@ -1,0 +1,42 @@
+[
+  {
+    "job_id": "job_it",
+    "title": "Technicien / Ingénieur support IT et systèmes",
+    "category": "INFORMATION-TECHNOLOGY",
+    "required_skills": ["sql", "windows", "networking", "troubleshooting", "linux"],
+    "min_years_experience": 3,
+    "description": "Support de niveau 2, administration des postes et serveurs, supervision réseau, résolution d'incidents."
+  },
+  {
+    "job_id": "job_hr",
+    "title": "Chargé(e) de ressources humaines",
+    "category": "HR",
+    "required_skills": ["recruitment", "onboarding", "payroll", "employee relations", "hris"],
+    "min_years_experience": 2,
+    "description": "Recrutement, intégration, administration du personnel et relations avec les équipes."
+  },
+  {
+    "job_id": "job_accountant",
+    "title": "Comptable",
+    "category": "ACCOUNTANT",
+    "required_skills": ["accounts payable", "accounts receivable", "general ledger", "reconciliation", "excel"],
+    "min_years_experience": 3,
+    "description": "Comptabilité fournisseurs et clients, grand livre, rapprochements, clôtures mensuelles."
+  },
+  {
+    "job_id": "job_sales",
+    "title": "Commercial / Business developer",
+    "category": "SALES",
+    "required_skills": ["lead generation", "crm", "negotiation", "customer service", "sales"],
+    "min_years_experience": 2,
+    "description": "Prospection, négociation, suivi de portefeuille clients dans un CRM."
+  },
+  {
+    "job_id": "job_digital",
+    "title": "Chargé(e) de communication digitale",
+    "category": "DIGITAL-MEDIA",
+    "required_skills": ["social media", "content creation", "seo", "photoshop", "copywriting"],
+    "min_years_experience": 2,
+    "description": "Animation des réseaux sociaux, création de contenu, référencement et visuels."
+  }
+]

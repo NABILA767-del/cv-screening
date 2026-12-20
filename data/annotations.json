@@ -1,0 +1,92 @@
+[
+  {
+    "cv_id": "cv_01",
+    "skills": ["active directory", "asset management", "help desk", "incident management", "linux", "microsoft office", "microsoft sccm", "microsoft scsm", "networking", "onboarding", "remote desktop", "sharepoint", "training", "troubleshooting", "virtualization", "vmware", "windows"],
+    "years_experience": 2,
+    "validated": true
+  },
+  {
+    "cv_id": "cv_02",
+    "skills": ["communication", "customer service", "databases", "excel", "powerpoint", "problem solving", "training", "word"],
+    "years_experience": 1,
+    "validated": true
+  },
+  {
+    "cv_id": "cv_03",
+    "skills": ["cisco", "communication", "excel", "lan", "microsoft project", "networking", "project management", "sharepoint", "troubleshooting", "visio", "wan", "windows"],
+    "years_experience": 5,
+    "validated": true
+  },
+  {
+    "cv_id": "cv_07",
+    "skills": ["benefits", "communication", "compliance", "employee relations", "excel", "hris", "human resources", "interviewing", "labor relations", "onboarding", "outlook", "payroll", "peoplesoft", "powerpoint", "recruitment", "training", "word"],
+    "years_experience": 13,
+    "validated": true
+  },
+  {
+    "cv_id": "cv_08",
+    "skills": ["benefits", "communication", "compliance", "customer service", "data analysis", "excel", "hr policies", "payroll", "peoplesoft", "powerpoint", "sap", "training"],
+    "years_experience": 10,
+    "validated": true
+  },
+  {
+    "cv_id": "cv_09",
+    "skills": ["benefits", "communication", "customer service", "employee relations", "human resources", "leadership", "microsoft office", "onboarding", "oracle", "payroll", "quickbooks", "reconciliation", "recruitment", "training"],
+    "years_experience": 3,
+    "validated": true
+  },
+  {
+    "cv_id": "cv_13",
+    "skills": ["accounts payable", "accounts receivable", "bank reconciliation", "compliance", "excel", "financial reporting", "general ledger", "invoicing", "netsuite", "oracle", "payroll", "powerpoint", "quickbooks", "reconciliation", "sales", "sales tax", "tax", "training"],
+    "years_experience": 8,
+    "validated": true
+  },
+  {
+    "cv_id": "cv_14",
+    "skills": ["accounts payable", "accounts receivable", "auditing", "communication", "compliance", "customer service", "general ledger", "general journal", "grant management", "microsoft office", "outlook", "reconciliation", "training"],
+    "years_experience": 13,
+    "validated": true
+  },
+  {
+    "cv_id": "cv_15",
+    "skills": ["accounts payable", "accounts receivable", "auditing", "bank reconciliation", "compliance", "customer service", "financial reporting", "general ledger", "invoicing", "reconciliation", "sap"],
+    "years_experience": 7,
+    "validated": true
+  },
+  {
+    "cv_id": "cv_19",
+    "skills": ["communication", "customer service", "excel", "powerpoint", "sales", "social media", "word"],
+    "years_experience": 5,
+    "validated": true
+  },
+  {
+    "cv_id": "cv_20",
+    "skills": ["communication", "credit", "customer service", "negotiation", "presentation", "sales"],
+    "years_experience": 2,
+    "validated": true
+  },
+  {
+    "cv_id": "cv_21",
+    "skills": ["cash handling", "communication", "customer service", "excel", "leadership", "sales", "training"],
+    "years_experience": 2,
+    "validated": true
+  },
+  {
+    "cv_id": "cv_25",
+    "skills": ["business intelligence", "data analysis", "excel", "google analytics", "html", "javascript", "ms access", "ms project", "php", "power bi", "project management", "python", "sales", "salesforce", "sql", "tableau"],
+    "years_experience": 5,
+    "validated": true
+  },
+  {
+    "cv_id": "cv_26",
+    "skills": ["account management", "communication", "customer service", "google analytics", "google adwords", "lead generation", "sales", "seo", "social media", "training"],
+    "years_experience": 4,
+    "validated": true
+  },
+  {
+    "cv_id": "cv_27",
+    "skills": ["adobe creative suite", "communication", "compliance", "crm", "customer service", "google analytics", "indesign", "microsoft office", "networking", "photoshop", "sales", "social media", "training", "wordpress"],
+    "years_experience": 10,
+    "validated": true
+  }
+]

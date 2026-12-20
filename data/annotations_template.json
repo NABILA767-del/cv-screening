@@ -1,0 +1,259 @@
+[
+ {
+  "cv_id": "cv_01",
+  "skills": [
+   "active directory",
+   "css",
+   "help desk",
+   "linux",
+   "microsoft office",
+   "networking",
+   "onboarding",
+   "sharepoint",
+   "training",
+   "troubleshooting",
+   "vmware",
+   "windows"
+  ],
+  "years_experience": null,
+  "validated": false
+ },
+ {
+  "cv_id": "cv_02",
+  "skills": [
+   "communication",
+   "customer service",
+   "databases",
+   "excel",
+   "powerpoint",
+   "training",
+   "word"
+  ],
+  "years_experience": null,
+  "validated": false
+ },
+ {
+  "cv_id": "cv_03",
+  "skills": [
+   "cisco",
+   "communication",
+   "excel",
+   "networking",
+   "project management",
+   "sharepoint",
+   "training",
+   "windows"
+  ],
+  "years_experience": 5.0,
+  "validated": false
+ },
+ {
+  "cv_id": "cv_07",
+  "skills": [
+   "benefits",
+   "communication",
+   "compliance",
+   "excel",
+   "hris",
+   "human resources",
+   "interviewing",
+   "labor relations",
+   "onboarding",
+   "outlook",
+   "payroll",
+   "powerpoint",
+   "recruitment",
+   "training",
+   "word"
+  ],
+  "years_experience": null,
+  "validated": false
+ },
+ {
+  "cv_id": "cv_08",
+  "skills": [
+   "benefits",
+   "communication",
+   "compliance",
+   "customer service",
+   "data analysis",
+   "excel",
+   "payroll",
+   "powerpoint",
+   "sap",
+   "training"
+  ],
+  "years_experience": null,
+  "validated": false
+ },
+ {
+  "cv_id": "cv_09",
+  "skills": [
+   "benefits",
+   "communication",
+   "customer service",
+   "employee relations",
+   "human resources",
+   "leadership",
+   "microsoft office",
+   "oracle",
+   "payroll",
+   "quickbooks",
+   "reconciliation",
+   "recruitment",
+   "training"
+  ],
+  "years_experience": 3.0,
+  "validated": false
+ },
+ {
+  "cv_id": "cv_13",
+  "skills": [
+   "accounts payable",
+   "accounts receivable",
+   "compliance",
+   "excel",
+   "financial reporting",
+   "invoicing",
+   "oracle",
+   "payroll",
+   "powerpoint",
+   "quickbooks",
+   "reconciliation",
+   "sales",
+   "tax",
+   "training"
+  ],
+  "years_experience": null,
+  "validated": false
+ },
+ {
+  "cv_id": "cv_14",
+  "skills": [
+   "accounts payable",
+   "accounts receivable",
+   "communication",
+   "compliance",
+   "customer service",
+   "general ledger",
+   "merchandising",
+   "microsoft office",
+   "outlook",
+   "reconciliation",
+   "training"
+  ],
+  "years_experience": null,
+  "validated": false
+ },
+ {
+  "cv_id": "cv_15",
+  "skills": [
+   "accounts payable",
+   "accounts receivable",
+   "auditing",
+   "compliance",
+   "customer service",
+   "financial reporting",
+   "general ledger",
+   "invoicing",
+   "reconciliation",
+   "sap"
+  ],
+  "years_experience": null,
+  "validated": false
+ },
+ {
+  "cv_id": "cv_19",
+  "skills": [
+   "communication",
+   "customer service",
+   "excel",
+   "powerpoint",
+   "sales",
+   "social media",
+   "word"
+  ],
+  "years_experience": 5.0,
+  "validated": false
+ },
+ {
+  "cv_id": "cv_20",
+  "skills": [
+   "communication",
+   "customer service",
+   "negotiation",
+   "sales",
+   "training"
+  ],
+  "years_experience": 2.0,
+  "validated": false
+ },
+ {
+  "cv_id": "cv_21",
+  "skills": [
+   "communication",
+   "customer service",
+   "excel",
+   "leadership",
+   "sales",
+   "training"
+  ],
+  "years_experience": null,
+  "validated": false
+ },
+ {
+  "cv_id": "cv_25",
+  "skills": [
+   "excel",
+   "google analytics",
+   "html",
+   "javascript",
+   "php",
+   "power bi",
+   "project management",
+   "python",
+   "sales",
+   "salesforce",
+   "sql",
+   "tableau"
+  ],
+  "years_experience": null,
+  "validated": false
+ },
+ {
+  "cv_id": "cv_26",
+  "skills": [
+   "account management",
+   "communication",
+   "customer service",
+   "google analytics",
+   "lead generation",
+   "sales",
+   "seo",
+   "social media",
+   "training"
+  ],
+  "years_experience": null,
+  "validated": false
+ },
+ {
+  "cv_id": "cv_27",
+  "skills": [
+   "communication",
+   "compliance",
+   "crm",
+   "customer service",
+   "google analytics",
+   "indesign",
+   "microsoft office",
+   "networking",
+   "photoshop",
+   "sales",
+   "social media",
+   "training",
+   "wordpress"
+  ],
+  "years_experience": 10.0,
+  "validated": false
+ }
+]
