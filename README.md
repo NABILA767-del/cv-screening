@@ -152,7 +152,7 @@ python data/prepare_data.py --resume-csv data/Resume.csv
    - `validated` : `true` une fois relu.
 3. Enregistrer sous `data/annotations.json`.
 
-> ⚠️ Le brouillon généré par mots-clés ne doit pas être conservé tel quel : le F1 mesurerait le vocabulaire et non le modèle.
+>  Le brouillon généré par mots-clés ne doit pas être conservé tel quel : le F1 mesurerait le vocabulaire et non le modèle.
 
 ### C. Offres d'emploi
 
