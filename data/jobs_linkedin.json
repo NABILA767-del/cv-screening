@@ -1,0 +1,72 @@
+[
+  {
+    "job_id": "job_information_technology_linkedin",
+    "title": " Service Technician",
+    "category": "INFORMATION-TECHNOLOGY",
+    "required_skills": [
+      "sql",
+      "windows",
+      "linux",
+      "networking",
+      "troubleshooting"
+    ],
+    "min_years_experience": 2,
+    "description": "Looking for HVAC service tech with experience in commerical and industrial equipment. Minimum 5 yrs. on the job with mechanical license. Winger is a full line union mechanical business with Piping, plumbing, sheet metal and service."
+  },
+  {
+    "job_id": "job_hr_linkedin",
+    "title": "HR & Administrative Assistant",
+    "category": "HR",
+    "required_skills": [
+      "recruitment",
+      "onboarding",
+      "compliance",
+      "payroll",
+      "employee relations"
+    ],
+    "min_years_experience": 2,
+    "description": "HR & Administrative CoordinatorWork is Remote with Preference in Boston, MA \nKim Lundgren Associates, Inc. (KLA) is seeking an energetic, organized, and meticulous HR & Administrative Coordinator, ideally located in the Boston area, though work is mostly remote. This position will work directly with the CEO and will lead all human resources, recruiting, and executive administration tasks. \nThe rig"
+  },
+  {
+    "job_id": "job_accountant_linkedin",
+    "title": "Staff Accountant",
+    "category": "ACCOUNTANT",
+    "required_skills": [
+      "reconciliation",
+      "excel",
+      "accounts payable",
+      "accounts receivable",
+      "general ledger"
+    ],
+    "min_years_experience": 2,
+    "description": "The ideal candidate will be responsible for timely and accurate preparation of financial accounting data in a variety of areas. It is essential that this candidate brings analytical and organizational skills in order to best support the accounting team.  Responsibilities· Posting of AP and AR invoices, ensuring accuracy of date, amount, and expense type.· Review, Approve, and Post Purchase Orders "
+  },
+  {
+    "job_id": "job_sales_linkedin",
+    "title": "Sales Associate Natural Food Products",
+    "category": "SALES",
+    "required_skills": [
+      "sales",
+      "crm",
+      "negotiation",
+      "customer service",
+      "lead generation"
+    ],
+    "min_years_experience": 2,
+    "description": "OVERVIEW:Poshi LLC (Poshi) is a healthy food company, providing 100% shelf stable all natural snacks and culinary solutions through retail and food service. Having received recognitions and awards internationally, we are currently selling our brands and products mainly in North America and Europe. Our portfolio of brands includes DIPIN, OLOVES, AIR CHEESE, and POSHI. Operating from offices in Cora"
+  },
+  {
+    "job_id": "job_digital_media_linkedin",
+    "title": "Marketing Coordinator",
+    "category": "DIGITAL-MEDIA",
+    "required_skills": [
+      "social media",
+      "photoshop",
+      "content creation",
+      "seo",
+      "copywriting"
+    ],
+    "min_years_experience": 2,
+    "description": "Job descriptionA leading real estate firm in New Jersey is seeking an administrative Marketing Coordinator with some experience in graphic design. You will be working closely with our fun, kind, ambitious members of the sales team and our dynamic executive team on a daily basis. This is an opportunity to be part of a fast-growing, highly respected real estate brokerage with a reputation for except"
+  }
+]

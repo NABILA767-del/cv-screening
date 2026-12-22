@@ -1,0 +1,235 @@
+{
+ "cv_01": {
+  "competences": [
+   "Able to research and familiarize skill sets towards core technologies based on enthusiasm, dedication, and motivation",
+   "Knowledgeable with installation and configuration of Windows-based operating systems (Windows XP, Vista, 7, and 8)",
+   "Experienced with the installation and configuration of Ubuntu Linux whilst cognizant of Mac OS X interactions",
+   "Proficient with virtualization and highly skilled with configurations inside of VMware",
+   "Skilled with troubleshooting hardware and software issues within a network and support services environment",
+   "Able to document, effectively communicate, and succeed within a group setting in order to become a superior team player",
+   "Active Directory",
+   "AD",
+   "asset management",
+   "automate",
+   "hardware",
+   "CSS",
+   "documentation",
+   "hard drives",
+   "Linux",
+   "Mac OS",
+   "Macintosh OS",
+   "director",
+   "meetings",
+   "Microsoft Office",
+   "Windows 7",
+   "Microsoft Windows",
+   "Windows",
+   "Windows XP",
+   "network and support",
+   "Network & Support",
+   "network",
+   "networking",
+   "operating systems",
+   "organizational",
+   "processes",
+   "programming",
+   "research",
+   "scheduling",
+   "supervision",
+   "phone",
+   "test equipment",
+   "troubleshooting",
+   "tutoring",
+   "Vista"
+  ],
+  "experiences": [
+   {
+    "poste": "Support & Network Services Intern",
+    "entreprise": null,
+    "duree_annees": 0.33
+   },
+   {
+    "poste": "Information Technology Lead Intern",
+    "entreprise": null,
+    "duree_annees": null
+   }
+  ],
+  "formation": [],
+  "annees_experience": null
+ },
+ "cv_02": {
+  "error": "Sortie invalide après 3 essais : Invalid json output: \nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE "
+ },
+ "cv_03": {
+  "competences": [
+   "Army",
+   "Cisco",
+   "counseling",
+   "customer assistance",
+   "database",
+   "documentation",
+   "Information Technology",
+   "inventory",
+   "IP",
+   "LAN",
+   "Windows 7",
+   "Network",
+   "personnel",
+   "policies",
+   "protocols",
+   "repairs",
+   "Routing",
+   "San",
+   "supervisor",
+   "test equipment",
+   "troubleshoot",
+   "WAN",
+   "SharePoint",
+   "Microsoft Excel",
+   "Project",
+   "Visio"
+  ],
+  "experiences": [
+   {
+    "poste": "Information Technology Supervisor",
+    "entreprise": "Company Name City , State",
+    "duree_annees": 3.33
+   },
+   {
+    "poste": "Information Technology Technician",
+    "entreprise": "Company Name City , State",
+    "duree_annees": 2.0
+   },
+   {
+    "poste": "Radiology Technologist",
+    "entreprise": "Company Name City , State",
+    "duree_annees": 0.33
+   },
+   {
+    "poste": "Command Post Controller",
+    "entreprise": "Company Name City , State",
+    "duree_annees": 4.0
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "Certification, Windows 7, Microsoft",
+    "etablissement": "Fort Bragg, NC",
+    "annee": 2012
+   },
+   {
+    "diplome": "Certification, Security , Comptia",
+    "etablissement": "Yong San, Korea",
+    "annee": 2012
+   },
+   {
+    "diplome": "Distinguished Graduate Certificate, Information Technology (Network Communications) Course",
+    "etablissement": "U.S. Army City , State",
+    "annee": 2009
+   },
+   {
+    "diplome": "Certificate, IT Network and Cisco Routing, IT Field Services Branch",
+    "etablissement": "City , State",
+    "annee": 2009
+   },
+   {
+    "diplome": "Associate of Science : Radiography",
+    "etablissement": "Northwest Florida State College City , State",
+    "annee": 2008
+   },
+   {
+    "diplome": "Radiography Certificate",
+    "etablissement": "IT Tech Prep, Trumbull Career and Technical Center State",
+    "annee": 2001
+   },
+   {
+    "diplome": "Diploma",
+    "etablissement": "Warren G. Harding City , State",
+    "annee": 2001
+   }
+  ],
+  "annees_experience": 9.66
+ },
+ "cv_07": {
+  "competences": [
+   "Word",
+   "Excel",
+   "PowerPoint",
+   "Darwin",
+   "Act",
+   "Attendance Advisor",
+   "ERP/AS400",
+   "HRIS",
+   "ADP Payroll",
+   "Paycor",
+   "Internet Explorer",
+   "Outlook",
+   "Kronos",
+   "IFAS",
+   "PeopleSoft",
+   "Epicor",
+   "Winpak",
+   "E2",
+   "WASP",
+   "ACA",
+   "AS400",
+   "benefits",
+   "benefits administration",
+   "consultation",
+   "ERP",
+   "hiring",
+   "labor relations",
+   "organization development",
+   "payroll",
+   "personnel policies",
+   "recruitment",
+   "SOX",
+   "employee handbook"
+  ],
+  "experiences": [
+   {
+    "poste": "HR Generalist",
+    "entreprise": "Company Name",
+    "duree_annees": null
+   },
+   {
+    "poste": "HR Representative",
+    "entreprise": "Company Name",
+    "duree_annees": 0.17
+   },
+   {
+    "poste": "Human Resources Coordinator",
+    "entreprise": "Company Name",
+    "duree_annees": 0.33
+   },
+   {
+    "poste": "HR Generalist",
+    "entreprise": "Company Name",
+    "duree_annees": 0.25
+   },
+   {
+    "poste": "HR Representative",
+    "entreprise": "Company Name",
+    "duree_annees": 1.17
+   },
+   {
+    "poste": "HR Manager",
+    "entreprise": "Company Name",
+    "duree_annees": 10.5
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "MBA , HR",
+    "etablissement": "Walsh College",
+    "annee": null
+   },
+   {
+    "diplome": "HR Bachelors Degree",
+    "etablissement": "Walsh College",
+    "annee": null
+   }
+  ],
+  "annees_experience": 12.42
+ }
+}

@@ -7,3 +7,10 @@ __pycache__/
 data/Resume.csv
 outputs/*.json
 outputs/*.zip
+data/linkedin/postings.csv
+
+data/linkedin/companies/*
+
+data/linkedin/jobs/*
+
+data/linkedin/mappings/*

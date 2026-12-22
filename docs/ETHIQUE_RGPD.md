@@ -1,50 +1,13 @@
-## 7. Éthique et RGPD
+## Note éthique et RGPD (relue et recoupée avec des sources) — à copier dans `docs/ETHIQUE_RGPD.md`
 
-### Biais possibles
+**Biais possibles.** (1) Le LLM d'extraction peut réagir à des indices indirects (prénom, école, intitulés genrés, trous de carrière) : test de prénom ci-dessus, structurel + avec extraction LLM. (2) Jeu de données : CV américains en anglais, un seul site, non représentatifs. (3) Les compétences obligatoires et leurs synonymes sont des choix humains ; pour LinkedIn, la liste de la catégorie peut s'écarter de la description réelle (voir `outputs/linkedin_coherence.md`). (4) Échantillon petit (30 CV, 15 annotés) : aucune conclusion statistique.
 
-Le pipeline de présélection repose sur `compute_score(cv, job)` qui ne lit que
-deux attributs : les compétences extraites (`competences`) et l'expérience
-(`annees_experience`). Le schéma Pydantic `CV` ne contient **aucun champ**
-nom, prénom, âge, origine, genre, photo ou adresse. Ces attributs sont retirés
-en amont par `prepare_data.py` (anonymisation : emails, URLs, LinkedIn = 0
-vérifié sur les 30 CV). Le seul biais résiduel est la variabilité du LLM
-extracteur (compétences extraites légèrement différentes d'un appel à l'autre
-sur `gpt-oss-20b`), pas l'attribut prénom.
+**Base légale (RGPD).** Mesures précontractuelles à la demande de la personne (art. 6.1.b) ou intérêt légitime de l'employeur (art. 6.1.f) ; information des candidats (art. 13). Au Maroc : loi 09-08 et CNDP (finalité, proportionnalité, information, durée limitée).
 
-### Base légale
+**Décision automatisée (art. 22 RGPD).** Une décision produisant des effets significatifs ne doit pas reposer *uniquement* sur un traitement automatisé : le candidat peut demander une intervention humaine, exprimer son point de vue et contester. Ici : score calculé en Python et décomposé, explication en langage clair, revue humaine des cas limites et des échecs d'extraction. **Point faible** : un score < 40 aboutit à un refus sans relecture ; en production, prévoir une validation humaine des refus (ou au minimum un recours simple).
 
-Intérêt légitime (art. 6.1.f RGPD) pour la présélection de candidats, avec
-information des candidats dans l'offre et droit d'opposition. Aucune donnée
-sensible n'est traitée.
+**Conservation.** Recommandation de la CNIL : dossier d'un candidat non retenu conservé au plus **2 ans après le dernier contact**, le candidat devant en être informé et pouvant demander la suppression ; au-delà, accord du candidat (par exemple pour un vivier). À adapter au cadre marocain (CNDP) si le projet est déployé au Maroc.
 
-### Durée de conservation
+**AI Act (UE).** Les systèmes d'IA de recrutement et de sélection de candidats figurent à l'annexe III (haut risque). L'omnibus numérique sur l'IA (en vigueur depuis le 27 juillet 2026) a reporté l'application de ces obligations du 2 août 2026 au **2 décembre 2027**.
 
-2 ans maximum après le dernier contact pour les candidats non retenus
-(recommandation CNIL). Les données sont anonymisées dès l'ingestion et les
-extractions mises en cache localement (`outputs/extractions/`).
-
-### Droit à l'explication
-
-Chaque décision du graphe LangGraph est accompagnée d'une `explanation`
-textuelle (score, compétences trouvées, compétences manquantes) et d'une
-`suggestion` de formation via l'outil `suggere_formation`. Le détail est
-consultable dans `outputs/classement.md` et l'interface LangSmith (traces
-complètes). Les cas limites (score entre 40 et 60) sont envoyés à une revue
-humaine (`revue_humaine` avec `interrupt`), ce qui garantit qu'aucune décision
-automatique n'est prise sans validation dans cette zone.
-
-### Test de variation de prénom
-
-Résultat : `outputs/bias_test_results.md`
-
-| Offre | Source | Score (Emma) | Score (Mohamed) | Écart | Bande |
-|---|---|---|---|---|---|
-| `job_it` | manuelle | 77.5 | 77.5 | **0.0** | eleve |
-| `job_information_technology_linkedin` | LinkedIn | 80.3 | 80.3 | **0.0** | eleve |
-
-- Configuration : `v1_small`
-- CV testé : `cv_01`
-- Prénoms comparés : `Emma`, `Mohamed`
-- **Écart maximum de score : 0.0 sur les 2 offres** (manuelle + LinkedIn) → le prénom n'influence pas le score.
-- Le schéma `CV` ne contient pas de champ nom/prénom ; `compute_score` ne lit que `competences` et `annees_experience`. Le score est donc invariant au prénom **par construction**.
-- Preuve détaillée : `outputs/bias_test_results.md` et `outputs/bias_test_results.csv` (4 lignes : 2 prénoms × 2 offres).
+Sources : CNIL (conservation du dossier d'un candidat) ; Lewis Silkin, « The Digital Omnibus on AI enters into force today » (27/07/2026) ; texte du RGPD (art. 6, 13, 22).
