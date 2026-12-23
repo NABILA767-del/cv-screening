@@ -2,7 +2,7 @@
 
 **Projet réalisé par : Nabila Imouzaz & Jihane Bouazza**
 
-> Pipeline complet de présélection de CV : extraction LLM structurée → scoring Python explicable → graphe d'orchestration avec revue humaine → API FastAPI conteneurisée avec Docker.
+> Pipeline complet de présélection de CV : extraction LLM structurée → scoring Python explicable → graphe d'orchestration avec revue humaine → API FastAPI conteneurisée avec Docker → interface web React.
 
 ---
 
@@ -17,7 +17,8 @@ Le projet répond à cet objectif en combinant :
 - **Explication** de chaque décision (compétences trouvées, manquantes, pistes de formation) ;
 - **Revue humaine** des cas limites via un graphe LangGraph (interrupt ou marqueur) ;
 - **Évaluation** des performances d'extraction (précision, rappel, F1) sur 15 CV annotés à la main ;
-- **API** FastAPI sécurisée par clé, **conteneurisée** avec Docker.
+- **API** FastAPI sécurisée par clé, **conteneurisée** avec Docker ;
+- **Interface web** React/Vite (TalentScope) pour tester le pipeline.
 
 ---
 
@@ -105,6 +106,7 @@ score = 90 × (compétences obligatoires trouvées / requises)
 | 6. Évaluation P/R/F1 | `src/cvscreen/evaluation.py`, `scripts/run_evaluation.py` | 4 expériences : 2 prompts × 2 modèles. Résultats locaux + expériences LangSmith. |
 | 7. Éthique RGPD + test prénom | `docs/ETHIQUE_RGPD.md`, `scripts/bias_test.py` | Note RGPD (biais, base légale, durée de conservation, droit à l'explication) + test « même CV avec prénom différent ». |
 | 8. API + Docker + tests | `src/cvscreen/api.py`, `Dockerfile`, `tests/` | Endpoint `/screen` avec clé API (`X-API-Key`), `/health`, Swagger `/docs`, image Docker non-root avec `HEALTHCHECK`, tests `pytest` (dont 5 tests API). |
+| Bonus. Interface web | `frontend/` | Prototype React/Vite (Dashboard, Screening, Candidats, Offres) connecté à `POST /screen` (voir section 11). |
 
 ---
 
@@ -349,6 +351,16 @@ cv-screening/
 │   └── linkedin/                # dataset LinkedIn brut (postings.csv) — non versionné
 ├── docs/
 │   └── ETHIQUE_RGPD.md
+├── frontend/                    # prototype React/Vite (TalentScope)
+│   ├── .env.example             # variables d'environnement (modèle)
+│   ├── index.html               # point d'entrée HTML (Vite)
+│   ├── package.json             # dépendances + scripts npm
+│   ├── vite.config.js           # config Vite (port 5173)
+│   └── src/
+│       ├── api.js               # client HTTP vers FastAPI (/screen, /health)
+│       ├── App.jsx              # interface complète (4 vues)
+│       ├── main.jsx             # bootstrap React
+│       └── style.css            # styles (sidebar sombre + cartes)
 ├── notebooks/
 │   └── colab_cv_screening.ipynb
 ├── outputs/
@@ -403,16 +415,81 @@ cv-screening/
 ## 10. Sécurité
 
 - `.env` (clés API), `data/Resume.csv` (56 Mo) et `data/linkedin/postings.csv` (150 Mo) sont dans `.gitignore` et ne sont **jamais** versionnés.
+- `frontend/.env` et `frontend/node_modules/` ne sont pas versionnés non plus.
 - L'image Docker ne contient aucun secret : les clés sont injectées à l'exécution via `--env-file .env`.
 - L'API exige un header `X-API-Key` sur `/screen`.
 - L'utilisateur du conteneur est non-root (`appuser`).
 
 ---
 
-## 11. Auteurs
+## 11. Frontend React (TalentScope)
+
+Un prototype React/Vite est disponible dans `frontend/` pour tester le pipeline via une interface web connectée à l'API FastAPI.
+
+### Structure du dossier `frontend/`
+
+```text
+frontend/
+├── .env.example           # variables d'environnement (modèle)
+├── index.html             # point d'entrée HTML (Vite)
+├── package.json           # dépendances + scripts npm
+├── vite.config.js         # config Vite (port 5173)
+└── src/
+    ├── api.js             # client HTTP vers FastAPI (/screen, /health)
+    ├── App.jsx            # interface complète (4 vues)
+    ├── main.jsx           # bootstrap React
+    └── style.css          # styles (sidebar sombre + cartes)
+```
+
+### Vues
+
+- **Dashboard** : statistiques de session (CV analysés, présélectionnés, à revoir, refusés) + graphiques (bar chart + pie chart).
+- **Screening** : formulaire de test (texte du CV + choix de l'offre) → appel `POST /screen` → affichage décision, score, explication, compétences trouvées/manquantes, suggestions.
+- **Candidats** : historique des analyses de la session.
+- **Offres** : cartes des offres disponibles avec compétences requises et expérience minimale.
+
+### Installation et lancement
+
+```bash
+cd frontend
+cp .env.example .env          # configurer VITE_API_KEY = API_KEY du backend
+npm install
+npm run dev                   # http://localhost:5173
+```
+
+Variables dans `frontend/.env` :
+
+```dotenv
+VITE_API_URL=http://127.0.0.1:8000
+VITE_API_KEY=change-me-long-random-string
+```
+
+> `VITE_API_KEY` doit être **exactement égale** à `API_KEY` dans le `.env` backend.
+
+### Prérequis
+
+- Backend FastAPI démarré sur `http://127.0.0.1:8000` : `uvicorn cvscreen.api:app --host 0.0.0.0 --port 8000`
+- CORS activé côté backend (`CORSMiddleware` avec `allow_origins=["*"]` dans `src/cvscreen/api.py`)
+- `VITE_API_KEY` dans `frontend/.env` = `API_KEY` du `.env` backend
+
+### Tests manuels
+
+| Cas | CV | Offre | Décision attendue |
+|---|---|---|---|
+| Présélection | Technicien 4 ans, Windows/Linux/networking/troubleshooting | Technicien support IT | `preselectionne` (~75/100) |
+| Revue humaine | Technicien 2 ans, Windows/networking/troubleshooting | Technicien support IT | `revue_humaine` (~54/100) |
+| Refus | Cuisinier 10 ans | Technicien support IT | `refuse` (~5/100) |
+
+### Note sécurité
+
+- `.env` et `node_modules/` ne sont **pas** versionnés (`.gitignore`).
+- La clé `VITE_API_KEY` est visible côté navigateur (prototype) ; en production, utiliser un proxy serveur ou une authentification par session.
+
+---
+
+## 12. Auteurs
 
 - **Nabila Imouzaz**
 - **Jihane Bouazza**
 
 Projet réalisé dans le cadre du **Sujet 6 — Pré-sélection de CV**.
-
