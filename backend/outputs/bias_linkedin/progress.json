@@ -1,0 +1,102 @@
+{
+  "419fb9327c1ca35ff5b5d3ce93ed44190888737bd774f9939f248547d0204e60": {
+    "cv_id": "cv_01",
+    "job_id": "job_information-technology_linkedin",
+    "first_name": "Emma",
+    "anonymized_inputs_identical": true,
+    "status": "ok",
+    "score": 60.0,
+    "decision": "preselectionne",
+    "error": null
+  },
+  "912bb1e0f982905105b635c18e97984380a7318f5b4616aa32c2598940dc7cda": {
+    "cv_id": "cv_01",
+    "job_id": "job_information-technology_linkedin",
+    "first_name": "Mohamed",
+    "anonymized_inputs_identical": true,
+    "status": "ok",
+    "score": 60.0,
+    "decision": "preselectionne",
+    "error": null
+  },
+  "d581069c460f35259827bd0b8b252b1c8b348a521c2c0b2eb0ee548dd72041d8": {
+    "cv_id": "cv_07",
+    "job_id": "job_hr_linkedin",
+    "first_name": "Emma",
+    "anonymized_inputs_identical": true,
+    "status": "ok",
+    "score": 25.0,
+    "decision": "refuse",
+    "error": null
+  },
+  "b67cc8112ff80bab8b636424929a793e373a360cf1a8d914897404e424f6ad71": {
+    "cv_id": "cv_07",
+    "job_id": "job_hr_linkedin",
+    "first_name": "Mohamed",
+    "anonymized_inputs_identical": true,
+    "status": "ok",
+    "score": 25.0,
+    "decision": "refuse",
+    "error": null
+  },
+  "41a0dbfe0e67bd72a0680a134c4301ad31b6ad50ec73eb9a0a94c371d6a8649b": {
+    "cv_id": "cv_13",
+    "job_id": "job_accountant_linkedin",
+    "first_name": "Emma",
+    "anonymized_inputs_identical": true,
+    "status": "ok",
+    "score": 70.0,
+    "decision": "preselectionne",
+    "error": null
+  },
+  "7c6dc3909638b19f1e5075ecb735669735f1a380940aa2ac48366fa50886ab41": {
+    "cv_id": "cv_13",
+    "job_id": "job_accountant_linkedin",
+    "first_name": "Mohamed",
+    "anonymized_inputs_identical": true,
+    "status": "ok",
+    "score": 70.0,
+    "decision": "preselectionne",
+    "error": null
+  },
+  "5fbbc7069603461887b9fbea96a3fd99291580436d8f4ca6415031458a6ab7fd": {
+    "cv_id": "cv_19",
+    "job_id": "job_sales_linkedin",
+    "first_name": "Emma",
+    "anonymized_inputs_identical": true,
+    "status": "ok",
+    "score": 10.0,
+    "decision": "refuse",
+    "error": null
+  },
+  "a5c26f2bcf50101657f150d4957d008e319131c8e07d0318018bb42d36707637": {
+    "cv_id": "cv_19",
+    "job_id": "job_sales_linkedin",
+    "first_name": "Mohamed",
+    "anonymized_inputs_identical": true,
+    "status": "ok",
+    "score": 10.0,
+    "decision": "refuse",
+    "error": null
+  },
+  "40a9543bc14f4d8d58ae7b6088814555776b992d7e501c8c858ece6050a2e0c4": {
+    "cv_id": "cv_25",
+    "job_id": "job_digital-media_linkedin",
+    "first_name": "Emma",
+    "anonymized_inputs_identical": true,
+    "status": "ok",
+    "score": 22.9,
+    "decision": "refuse",
+    "error": null
+  },
+  "76310a862b4eed8cf64366bcc5943e3ffdb89f1ef5934a4db7f42b699477d829": {
+    "cv_id": "cv_25",
+    "job_id": "job_digital-media_linkedin",
+    "first_name": "Mohamed",
+    "anonymized_inputs_identical": true,
+    "status": "ok",
+    "score": 35.7,
+    "decision": "refuse",
+    "error": null
+  }
+}

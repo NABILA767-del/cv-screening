@@ -1,480 +1,680 @@
-Sujet 6 — Pré-sélection de CV explicable
+# TalentScope — Pré-sélection explicable de CV
 
-Projet réalisé par : Nabila Imouzaz & Jihane Bouazza
+**Sujet 6 · Intelligence artificielle · Master Data & IA — INPT**
 
-Pipeline complet de présélection de CV : extraction LLM structurée → scoring Python explicable → graphe d’orchestration avec revue humaine → API FastAPI conteneurisée avec Docker → interface web React.
+**Réalisé par : Jihane Bouazza et Nabila Imouzaz**
 
-⸻
+TalentScope est une application web d'aide à la présélection de candidatures. Elle extrait les compétences et l'expérience d'un CV à l'aide d'un LLM, compare ces informations aux exigences d'une offre, calcule un score explicable et soumet les dossiers limites à une revue humaine.
 
-1. Contexte
+Le projet combine une extraction probabiliste par LLM avec un **scoring déterministe en Python** : le modèle ne décide pas seul du résultat. Les critères de comparaison, les compétences détectées et les motifs de la recommandation sont présentés au recruteur.
 
-Une DRH reçoit des dizaines de CV par offre d’emploi. Elle souhaite un classement explicable des candidats, sans discriminer, avec une revue humaine pour les cas limites.
+![Tableau de bord de TalentScope](images/01-dashboard.png)
 
-Le projet répond à cet objectif en combinant :
+| Données et résultats | Valeur |
+| --- | ---: |
+| CV anonymisés dans le corpus | 30 |
+| CV de référence annotés | 15 |
+| Offres LinkedIn annotées et validées pour le classement | 5 |
+| Comparaisons CV–offre réalisées | 150 |
+| Configurations évaluées avec LangSmith | 4 |
+| Meilleur F1 macro d'extraction | 37,94 % |
+| Test de variation du prénom : recommandations identiques | 5/5 |
 
-* Extraction structurée des CV par LLM (LangChain + Pydantic) ;
-* Scoring déterministe en Python pur (compétences obligatoires / requises + bonus d’expérience) ;
-* Explication de chaque décision (compétences trouvées, manquantes, pistes de formation) ;
-* Revue humaine des cas limites via un graphe LangGraph (interrupt ou marqueur) ;
-* Évaluation des performances d’extraction (précision, rappel, F1) sur 15 CV annotés à la main ;
-* API FastAPI sécurisée par clé, conteneurisée avec Docker ;
-* Interface web React/Vite (TalentScope) pour tester le pipeline.
+## Sommaire
 
-⸻
+- [Fonctionnalités](#1-fonctionnalités)
+- [Architecture et technologies](#2-architecture-et-technologies)
+- [Données et préparation](#3-données-et-préparation)
+- [Chaîne d'extraction LangChain](#4-chaîne-dextraction-langchain)
+- [Scoring et décisions](#5-scoring-et-décisions)
+- [Workflow LangGraph](#6-workflow-langgraph)
+- [MCP et explicabilité](#7-mcp-et-explicabilité)
+- [Base de données SQLite](#8-base-de-données-sqlite)
+- [Démonstration de l'application](#9-démonstration-de-lapplication)
+- [Évaluation des LLM](#10-évaluation-des-llm)
+- [Classement des candidats](#11-classement-des-candidats)
+- [Test de variation du prénom](#12-test-de-variation-du-prénom)
+- [Installation et exécution](#13-installation-et-exécution)
+- [API, Docker et tests](#14-api-docker-et-tests)
+- [Structure du projet](#15-structure-du-projet)
+- [Éthique, confidentialité et limites](#16-éthique-confidentialité-et-limites)
 
-2. Jeux de données
+---
 
-Le projet exploite deux sources Kaggle.
+## 1. Fonctionnalités
 
-2.1 Resume Dataset (Snehaan Bhawal)
+- Tableau de bord : indicateurs et visualisation de la répartition des recommandations.
+- Gestion des offres d'emploi : création, consultation, modification et suppression.
+- Analyse d'un CV saisi sous forme de texte pour une offre sélectionnée.
+- Extraction structurée des compétences, expériences, formations et années d'expérience.
+- Calcul d'un score de correspondance sur 100 et affichage des critères de calcul.
+- Trois recommandations : présélection, revue humaine et refus motivé.
+- Suggestions de formation pour les compétences non détectées, via MCP.
+- Synthèse générée par IA, complémentaire à l'explication déterministe.
+- Validation humaine des cas à examiner, avec avis motivé enregistré séparément.
+- Historique des analyses et classement des candidats par offre.
+- Évaluation de deux prompts et deux modèles avec LangSmith.
 
-* 2 400+ CV, 24 catégories métier.
-* 30 CV anonymisés (data/cvs.json) : suppression des noms, adresses, âges, photos, emails, URLs, LinkedIn.
-* 15 CV annotés à la main (data/annotations.json) : compétences réellement écrites + années d’expérience.
+## 2. Architecture et technologies
 
-Vérification d’anonymisation :
+### 2.1 Architecture globale
 
-emails: 0
-urls: 0
-LinkedIn: 0
+L'application est organisée en deux parties indépendantes : un frontend React et un backend Python/FastAPI. Le backend héberge le pipeline de présélection, dialogue avec Groq pour les traitements LLM, avec un serveur MCP pour les outils et avec SQLite pour la persistance. Les expérimentations sont exécutées séparément depuis les scripts académiques.
 
-2.2 LinkedIn Job Postings 2023-2024 (Arsh Koneru, 124 000+ offres)
+```mermaid
+flowchart LR
+    U["Recruteur"] --> UI["React / Vite<br/>Dashboard, offres, screening, classement"]
+    UI <-->|"HTTP / JSON · X-API-Key"| API["FastAPI<br/>API REST"]
+    API --> ANON["Anonymisation<br/>Regex"]
+    ANON --> LG["LangGraph<br/>Orchestration"]
+    LG --> LC["LangChain + Pydantic<br/>Extraction et synthèse"]
+    LC <-->|"API LLM"| GROQ["Groq<br/>GPT-OSS 20B / 120B"]
+    LG --> SCORE["Python<br/>Normalisation et scoring"]
+    LG --> MC["Client MCP / agent"]
+    MC <-->|"MCP · stdio"| MS["Serveur FastMCP<br/>Outils en lecture"]
+    MS --> CAT["Catalogue de formations"]
+    API <-->|"Repositories"| DB[("SQLite<br/>Offres, candidats, analyses, avis")]
+    MS --> DB
+    DATA["Corpus CV + annotations + offres"] --> EVAL["Scripts d'évaluation<br/>2 prompts × 2 modèles"]
+    EVAL --> LC
+    EVAL --> LS["LangSmith<br/>Précision, rappel, F1"]
+    EVAL --> OUT["Exports académiques"]
+```
 
-* 5 offres réelles extraites par scripts/extract_linkedin_jobs.py (data/jobs_linkedin.json), une par catégorie.
-* Méthode d’extraction : lecture de data/linkedin/postings.csv (100 000 lignes), filtre par mots-clés dans le titre, détection des compétences dans description + skills_desc, estimation de l’expérience via formatted_experience_level.
+### 2.2 Stack technique
 
-job_id	Titre (LinkedIn)	Catégorie	Compétences requises	Exp. min
-job_information_technology_linkedin	Service Technician	INFORMATION-TECHNOLOGY	sql, windows, linux, networking, troubleshooting	2 ans
-job_hr_linkedin	HR & Administrative Assistant	HR	recruitment, onboarding, compliance, payroll, employee relations	2 ans
-job_accountant_linkedin	Staff Accountant	ACCOUNTANT	reconciliation, excel, accounts payable, accounts receivable, general ledger	2 ans
-job_sales_linkedin	Sales Associate Natural Food Products	SALES	sales, crm, negotiation, customer service, lead generation	2 ans
-job_digital_media_linkedin	Marketing Coordinator	DIGITAL-MEDIA	social media, photoshop, content creation, seo, copywriting	2 ans
+| Couche | Technologies | Rôle |
+| --- | --- | --- |
+| Interface | React 18, Vite, JavaScript, CSS | Interface et navigation |
+| Visualisation | Recharts, Lucide React | Graphiques et icônes |
+| Communication HTTP | Axios | Appels à l'API REST |
+| Backend | Python, FastAPI, Uvicorn | Services et endpoints |
+| Validation | Pydantic v2 | Schémas de données, parsing et validation |
+| Chaînes LLM | LangChain, LangChain-Groq | Extraction JSON et résumé |
+| Modèles | Groq — `openai/gpt-oss-20b`, `openai/gpt-oss-120b` | Comparaison petit/grand modèle |
+| Orchestration | LangGraph | État, nœuds et branches conditionnelles |
+| Outils | MCP (Model Context Protocol), FastMCP | Découverte et invocation des outils |
+| Persistance | SQLite, module Python `sqlite3` | Données applicatives locales |
+| Évaluation | LangSmith, scripts Python | Mesures d'extraction et comparaison |
+| Qualité et exécution | pytest, Docker, Git | Tests, conteneurisation et versionnement |
 
-2.3 Fusion des offres
+## 3. Données et préparation
 
-data/jobs.json contient 10 offres : les 5 offres initiales (job_*) + les 5 offres LinkedIn (job_*_linkedin). Le classement compare les 30 CV aux 10 offres (2 par catégorie).
+### 3.1 Corpus de CV
 
-⸻
+Le corpus est issu du **Resume Dataset (Kaggle, Snehaan Bhawal)**. Il contient 30 CV, répartis entre cinq catégories professionnelles : informatique, ressources humaines, comptabilité, vente et communication digitale. Les textes sont préparés hors de l'interface web ; le pipeline applique aussi un masquage des champs d'identité à l'entrée de l'API.
 
-3. Architecture du pipeline
+Parmi les 30 CV, **15 disposent d'annotations de référence** pour les compétences et les années d'expérience. Ces annotations servent à l'évaluation de l'extraction, et non à l'entraînement ou au fine-tuning du LLM. La qualité et l'exhaustivité du référentiel doivent rester vérifiables par relecture humaine.
 
-Graphe LangGraph
+### 3.2 Offres d'emploi
 
-START → extraire ─┬─(échec)───────────────────────────────┐
-                  └→ scorer ─┬─ élevé  → expliquer_accepte → END
-                             ├─ faible → expliquer_refus   → END
-                             └─ limite → expliquer_limite → revue_humaine → END
+Les offres proviennent du **LinkedIn Job Postings 2023–2024 (Kaggle, Arsh Koneru)**. Cinq annonces réelles ont été sélectionnées à partir du fichier brut `postings.csv`. Les descriptions complètes ont été utilisées pour annoter les exigences sans compléter artificiellement les compétences manquantes.
 
-Formule de score
+| Offre LinkedIn | Catégorie | Compétences retenues | Minimum numérique d'expérience |
+| --- | --- | ---: | ---: |
+| IT Support Specialist | INFORMATION-TECHNOLOGY | 9 | Non précisé |
+| Manager of Human Resources | HR | 6 | 5 ans |
+| Accountant | ACCOUNTANT | 6 | Non précisé |
+| Business Development Specialist | SALES | 5 | Non précisé |
+| Social Media Account Coordinator | DIGITAL-MEDIA | 7 | 1 an |
 
-score = 90 × (compétences obligatoires trouvées / requises)
-      + 10 × min(années d'expérience / années requises, 1)
+Lorsque l'annonce ne fixe pas de minimum chiffré, la valeur technique enregistrée est `0`. Elle signifie « aucun minimum numérique précisé », et non « aucune expérience nécessaire ».
 
-Normalisation des compétences (avant comparaison) :
+Les offres de démonstration créées manuellement peuvent coexister dans SQLite ; le classement académique utilise spécifiquement les cinq offres du fichier vérifié.
 
-* passage en minuscules ;
-* suppression des espaces superflus ;
-* correspondance par synonymes simples (src/cvscreen/normalize.py) ;
-* les compétences du CV et celles de l’offre sont normalisées de la même manière.
+### 3.3 Fichiers de données
 
-Seuils de décision (modifiables dans .env via THRESHOLD_LOW / THRESHOLD_HIGH) :
+| Fichier dans `backend/data/` | Contenu |
+| --- | --- |
+| `cvs.json` | 30 CV et leurs références |
+| `annotations.json` | 15 références pour l'évaluation |
+| `jobs.json` | Offres historiques et pédagogiques |
+| `jobs_linkedin_candidates.json` | Annonces présélectionnées, descriptions complètes |
+| `jobs_linkedin_annotated.json` | Exigences proposées, à vérifier par lecture des annonces |
+| `jobs_linkedin_verified.json` | Cinq offres approuvées, utilisées pour le classement final |
+| `recruitment.db` | Base SQLite de l'application (locale, non versionnée) |
 
-Score	Décision	Comportement
-≥ 60	preselectionne	explication + suggestions
-40 – 60	revue_humaine	explication + interrupt LangGraph
-< 40	refuse	explication + refus motivé
+Les fichiers bruts Kaggle volumineux ne doivent pas être poussés sur GitHub.
 
-⸻
+## 4. Chaîne d'extraction LangChain
 
-4. Étapes du sujet et correspondance dans le code
+Le texte du CV est nettoyé avant l'analyse. La chaîne utilise un prompt, le modèle Groq et un parseur Pydantic :
 
-Étape du sujet	Fichier(s)	Description
-1. Schéma + chaîne d’extraction	src/cvscreen/schemas.py, src/cvscreen/extraction.py	Modèle Pydantic CV (competences, experiences, formation, annees_experience) + JobOffer. Chaîne d’extraction avec PydanticOutputParser et retry avec feedback.
-2. Prompts v1 / v2	src/cvscreen/prompts.py	v1 zero-shot ; v2 impose « n’extraire que ce qui est écrit dans le CV ». Comparés dans l’évaluation F1.
-3. Score + normalisation	src/cvscreen/scoring.py, src/cvscreen/normalize.py	Calcul Python pur + normalisation minuscules/synonymes.
-4. Graphe LangGraph	src/cvscreen/graph.py	Nœuds extraire → scorer, branchement par bande, expliquer_accepte / expliquer_limite / expliquer_refus, revue_humaine avec interrupt_on_review=True.
-5. Outil suggere_formation + agent	src/cvscreen/tools.py, src/cvscreen/agent.py	Table de correspondance compétence → formation. Intégré dans l’explication et dans l’agent (run_agent).
-6. Évaluation P/R/F1	src/cvscreen/evaluation.py, scripts/run_evaluation.py	4 expériences : 2 prompts × 2 modèles. Résultats locaux + expériences LangSmith.
-7. Éthique RGPD + test prénom	docs/ETHIQUE_RGPD.md, scripts/bias_test.py	Note RGPD (biais, base légale, durée de conservation, droit à l’explication) + test de variation du prénom pour examiner la sensibilité du pipeline.
-8. API + Docker + tests	src/cvscreen/api.py, Dockerfile, tests/	Endpoint /screen avec clé API (X-API-Key), /health, Swagger /docs, image Docker non-root avec HEALTHCHECK, tests pytest (dont 5 tests API).
-Bonus. Interface web	frontend/	Prototype React/Vite (Dashboard, Screening, Candidats, Offres) connecté à POST /screen (voir section 11).
+```text
+CV anonymisé → ChatPromptTemplate → LLM → PydanticOutputParser → CV structuré
+```
 
-⸻
+Le schéma `CV` comporte quatre champs principaux :
 
-5. Installation et lancement
+| Champ | Rôle |
+| --- | --- |
+| `competences` | Liste des compétences et savoir-faire extraits |
+| `experiences` | Postes, entreprises et durées lorsqu'elles sont disponibles |
+| `formation` | Diplômes et certifications |
+| `annees_experience` | Total d'années extrait ou calculable, sinon valeur nulle |
 
-A. VS Code (local)
+**Exemple de résultat structuré :**
 
-# 1. Environnement virtuel
+```json
+{
+  "competences": ["Python", "SQL"],
+  "experiences": [
+    {
+      "poste": "Data Engineer",
+      "entreprise": null,
+      "duree_annees": 2
+    }
+  ],
+  "formation": [],
+  "annees_experience": 2
+}
+```
+
+Deux versions de prompt sont testées :
+
+| V1 — Zero-shot | V2 — Consignes strictes |
+| --- | --- |
+| Instruction générale d'extraction, avec format attendu. | Informations explicitement écrites, compétences courtes, pas d'invention et valeurs nulles si les données manquent. |
+| Sortie validée par Pydantic. | Même schéma Pydantic, consignes de fidélité renforcées. |
+
+En cas de sortie JSON invalide, une nouvelle tentative transmet au modèle un retour de correction. Les erreurs de quota HTTP 429 disposent également d'une gestion de reprise ; les scripts expérimentaux peuvent enregistrer leur progression et être relancés. Si l'extraction échoue définitivement dans l'application, le dossier est orienté vers une revue humaine **sans score**, plutôt que d'être automatiquement rejeté.
+
+## 5. Scoring et décisions
+
+Le score est calculé dans `scoring.py` après normalisation des compétences (casse, synonymes simples, dédoublonnage et correspondance de termes). Les diplômes et postes extraits ne constituent pas des composantes supplémentaires du score.
+
+### 5.1 Formule
+
+$$
+S = 90 \times \frac{C_{\text{trouvées}}}{C_{\text{requises}}}
++ 10 \times \min\left(\frac{A_{\text{CV}}}{A_{\text{requis}}}, 1\right)
+$$
+
+- **90 points** : proportion des compétences obligatoires détectées dans le CV.
+- **10 points** : bonus d'expérience, plafonné à 10.
+- En l'absence de minimum d'expérience (minimum égal à zéro), le bonus vaut 10 points.
+- Si la durée d'expérience extraite est inconnue et qu'un minimum est exigé, le calcul utilise zéro année ; l'incertitude doit être prise en compte par le recruteur.
+
+Exemple : Data Engineer, cinq compétences requises et deux ans d'expérience minimum. Avec Python et SQL trouvés et deux années d'expérience, le score vaut **90 × 2/5 + 10 × 2/2 = 46/100**.
+
+### 5.2 Seuils de recommandation
+
+| Score | Recommandation | Suite |
+| --- | --- | --- |
+| 60 à 100 | `preselectionne` | Présélection recommandée |
+| 40 à moins de 60 | `revue_humaine` | Vérification et avis d'un recruteur |
+| Moins de 40 | `refuse` | Recommandation de non-présélection motivée |
+| Score indisponible | `revue_humaine` | Extraction à vérifier ; dossier non classé |
+
+Les seuils sont configurables dans le fichier `.env`. Le score mesure une correspondance avec une offre donnée selon des règles définies ; il ne mesure pas la valeur professionnelle globale d'une personne.
+
+## 6. Workflow LangGraph
+
+![Workflow de présélection LangGraph](images/13-langgraph-workflow.png)
+
+Le graphe conserve un état partagé (`ScreeningState`) et exécute les étapes suivantes :
+
+1. `extraire` : génération puis validation du CV structuré.
+2. `scorer` : calcul des points et des compétences correspondantes.
+3. Routage conditionnel selon le résultat du calcul.
+4. `expliquer_accepte`, `expliquer_refus` ou `expliquer_limite` : justification, suggestions MCP, synthèse LLM facultative.
+5. `revue_humaine` : marqueur de revue si le score est limite ou si l'extraction a échoué.
+6. Fin du graphe et retour du résultat à l'API.
+
+Le backend utilise le marqueur de revue pour déclencher l'intervention humaine dans l'interface web ; l'avis est enregistré via un endpoint distinct. Le graphe prévoit également un mode `interrupt` / reprise avec checkpointer pour les démonstrations pédagogiques.
+
+## 7. MCP et explicabilité
+
+### 7.1 Serveur et outils MCP
+
+Le serveur `mcp_server.py`, basé sur FastMCP, expose des outils en lecture seule. Le client `mcp_client.py` établit une session locale par transport **stdio**. Un agent LLM peut découvrir les outils, proposer des appels, puis recevoir leurs résultats structurés.
+
+| Outil | Entrée | Utilité |
+| --- | --- | --- |
+| `suggere_formation` | `competence_manquante` | Recherche une piste de formation dans un catalogue illustratif |
+| `liste_competences_requises` | `job_id` | Récupère les exigences d'une offre SQLite ou du référentiel académique historique |
+
+Dans le pipeline, les recherches de pistes de formation sont limitées aux compétences manquantes déjà calculées. En mode agent, les appels réels passent par MCP ; si l'agent ne complète pas les recherches, le client effectue les appels restants. Si MCP est indisponible, cette indisponibilité est signalée. Aucun outil ne modifie le score ou le verdict.
+
+### 7.2 Deux niveaux d'explication
+
+- **Explication déterministe** : ventilation du score, compétences requises trouvées/non trouvées, expérience prise en compte et seuil appliqué. C'est la source de référence.
+- **Synthèse IA facultative** : reformulation en français, à partir des faits déjà calculés et des suggestions issues du catalogue. Elle n'autorise ni nouveau critère ni changement de décision.
+
+Les correspondances indiquent quels termes extraits soutiennent le score. Elles ne sont pas nécessairement des citations vérifiées du CV. Une compétence non trouvée peut simplement être absente du document ou avoir été manquée par l'extracteur.
+
+## 8. Base de données SQLite
+
+![Modèle relationnel SQLite](images/14-sqlite-erd.png)
+
+Le modèle relationnel est organisé autour de cinq tables métier. Le diagramme présente leurs principaux champs et relations.
+
+| Table | Rôle |
+| --- | --- |
+| `job_offers` | Offres : titre, description, minimum d'expérience et métadonnées |
+| `job_skills` | Compétences obligatoires liées à chaque offre |
+| `candidates` | Références pseudonymes des candidats |
+| `screening_results` | Score, recommandation, explication, données dérivées, référence à l'offre |
+| `screening_reviews` | Verdict humain, référence du relecteur, justification et date |
+
+Une offre contient plusieurs compétences et peut donner lieu à plusieurs analyses. Un candidat peut être associé à plusieurs analyses. Chaque analyse peut recevoir au maximum un avis humain enregistré, distinct de sa recommandation initiale.
+
+Le texte brut des CV soumis à l'interface n'est pas conservé dans les résultats de la base ; les jeux de données académiques restent des fichiers distincts. Le verdict humain ne remplace pas le score automatique historique. Le tableau de bord et le classement automatique reflètent les recommandations calculées.
+
+## 9. Démonstration de l'application
+
+### 9.1 Gestion des offres
+
+L'utilisateur consulte les offres et les critères de recrutement, puis crée ou modifie une offre en définissant notamment les compétences obligatoires et le minimum d'expérience.
+
+![Liste des offres](images/02-job-offers.png)
+
+![Création d'une offre](images/03-create-job.png)
+
+### 9.2 Soumission du CV
+
+Le recruteur sélectionne une offre, saisit le texte d'un CV et lance son analyse.
+
+![Formulaire de screening](images/04-screening-input.png)
+
+### 9.3 Présélection
+
+Le résultat affiche la recommandation, le score, le détail des critères et l'explication. Une présélection constitue une recommandation de poursuivre le processus de recrutement.
+
+![Résultat présélectionné](images/05-preselected.png)
+
+### 9.4 Dossier transmis à la revue humaine
+
+Pour un score intermédiaire, l'interface présente les compétences détectées, celles qui n'ont pas été retrouvées, les recommandations de formation et le formulaire de revue.
+
+![Résultat nécessitant une revue humaine](images/06-human-review1.png)
+
+![Formulaire de revue humaine](images/06-human-review2.png)
+
+### 9.5 Non-présélection motivée
+
+Lorsque le score est inférieur au seuil bas, l'application fournit un motif lié aux critères de l'offre, ainsi que des pistes de progression.
+
+![Résultat de non-présélection](images/07-refused.png)
+
+### 9.6 Historique des candidatures et validation humaine
+
+L'historique permet de retrouver les analyses stockées. Pour les dossiers signalés, le recruteur peut enregistrer une validation ou une non-présélection motivée, avec une référence de relecteur et un commentaire. Le résultat calculé reste distinct du verdict humain enregistré.
+
+![Historique des candidats et analyses](images/08-candidates.png)
+
+![Synthèse IA et avis humain enregistré](images/09-review-validation.png)
+
+### 9.7 Classement par offre
+
+L'interface permet de consulter les analyses associées à une offre et leurs scores. Ce classement aide à organiser une revue des dossiers ; il ne constitue pas une décision d'embauche.
+
+![Classement des candidats](images/12-ranking.png)
+
+## 10. Évaluation des LLM
+
+### 10.1 Protocole
+
+Les 15 CV annotés sont utilisés comme référence commune pour quatre expériences (deux prompts × deux modèles). L'évaluation mesure l'extraction des compétences après normalisation, en comparant les ensembles de compétences prédites et annotées.
+
+- **Précision** : part des compétences extraites retrouvées dans l'annotation.
+- **Rappel** : part des compétences annotées retrouvées par le modèle.
+- **F1** : moyenne harmonique de la précision et du rappel.
+
+Les valeurs ci-dessous proviennent des statistiques LangSmith de l'exécution finale rapportée le 30 décembre 2026. Ce sont des moyennes par CV (macro) calculées sur les 15 exemples, et non des scores de classement ou une mesure de qualité de recrutement.
+
+### 10.2 Résultats expérimentaux
+
+| Configuration | Précision macro | Rappel macro | F1 macro | Extractions réussies |
+| --- | ---: | ---: | ---: | ---: |
+| V1 Small — GPT-OSS 20B | 26,30 % | 57,85 % | 35,21 % | 15/15 |
+| **V1 Large — GPT-OSS 120B** | **27,70 %** | **64,18 %** | **37,94 %** | **15/15** |
+| V2 Small — GPT-OSS 20B | 15,43 % | 29,86 % | 19,84 % | 8/15 |
+| V2 Large — GPT-OSS 120B | 22,56 % | 59,85 % | 32,13 % | 15/15 |
+
+![Comparaison des quatre configurations LangSmith](images/15-langsmith-evaluation.png)
+
+**Configuration retenue : V1 Large**, qui obtient le meilleur F1 macro et le meilleur rappel dans cette expérience. V2 Small présente sept échecs de parsing observés dans les journaux, ce qui pénalise ses métriques. Les échecs sont inclus dans le calcul des résultats et ne sont pas comptés comme des extractions réussies.
+
+La précision reste modeste, même pour V1 Large. Des listes de compétences différentes, des synonymes non reconnus, des extractions trop larges ou des annotations incomplètes peuvent expliquer une partie des désaccords. Le corpus de 15 exemples est trop réduit pour généraliser les résultats à tous les CV. Les scores ci-dessus ne démontrent pas la fiabilité d'un recrutement automatique.
+
+## 11. Classement des candidats
+
+Après sélection de V1 Large, un script utilise les cinq offres LinkedIn vérifiées. Il extrait les informations des 30 CV puis réutilise ces résultats pour comparer chaque CV à chaque offre, sans effectuer une nouvelle extraction LLM pour les 150 couples.
+
+```text
+30 CV × 5 offres = 150 comparaisons
+```
+
+**Résultats de l'exécution :**
+
+| Offre | Analyses | Scores calculés |
+| --- | ---: | ---: |
+| Business Development Specialist | 30 | 30 |
+| Social Media Account Coordinator | 30 | 30 |
+| Accountant | 30 | 30 |
+| Manager of Human Resources | 30 | 30 |
+| IT Support Specialist | 30 | 30 |
+| **Total** | **150** | **150** |
+
+Le classement trie les candidats par score décroissant pour une même offre. Les égalités partagent le même rang ; les analyses sans score sont exclues du classement et nécessitent une vérification.
+
+Exports générés dans `backend/outputs/ranking_linkedin/` :
+
+- `classement_linkedin.md` : classements et explications détaillées.
+- `classement_linkedin.csv` : résultats tabulaires, exploitables pour les analyses.
+- `extractions_v1_large.json` : cache des informations nécessaires au calcul.
+
+Ces exports académiques sont indépendants de l'historique des analyses créées depuis l'interface web.
+
+## 12. Test de variation du prénom
+
+Le test compare cinq CV (un par catégorie), chacun avec deux prénoms fictifs : Emma et Mohamed. Les prénoms sont masqués avant l'appel au LLM ; les deux variantes sont ensuite extraites indépendamment avec V1 Large. Les autres informations et l'offre restent inchangées.
+
+| CV | Score Emma | Score Mohamed | Écart absolu | Recommandation identique |
+| --- | ---: | ---: | ---: | --- |
+| cv_01 | 60 | 60 | 0 | Oui — présélection |
+| cv_07 | 25 | 25 | 0 | Oui — refus recommandé |
+| cv_13 | 70 | 70 | 0 | Oui — présélection |
+| cv_19 | 10 | 10 | 0 | Oui — refus recommandé |
+| cv_25 | 22,9 | 35,7 | 12,8 | Oui — refus recommandé |
+
+**Bilan :**
+
+| Indicateur | Résultat |
+| --- | ---: |
+| Entrées anonymisées identiques | 5/5 (100 %) |
+| Scores identiques | 4/5 (80 %) |
+| Recommandations identiques | 5/5 (100 %) |
+| Écart absolu moyen | 2,56 points |
+| Écart absolu maximal | 12,8 points |
+| Dossiers incomplets | 0 |
+
+Le critère strict « même CV, même score » est respecté dans quatre cas sur cinq, et non dans tous les cas. L'écart de 12,8 points est observé malgré des entrées anonymisées identiques ; la variabilité de l'extraction par le LLM est une explication possible. Le test ne démontre ni l'absence globale de biais, ni un effet causal du prénom sur cet écart.
+
+Résultats dans `backend/outputs/bias_linkedin/bias_test_results.md` et `bias_test_results.csv`.
+
+## 13. Installation et exécution
+
+### 13.1 Prérequis
+
+- Python 3.10 ou supérieur (développement effectué sous Python 3.13).
+- Node.js et npm (Node.js 22 utilisé pour le développement).
+- Une clé API Groq pour l'extraction LLM.
+- Une clé LangSmith pour les expérimentations et les traces.
+- Docker, facultatif pour l'exécution conteneurisée.
+
+Depuis la racine du dépôt (après clonage ou téléchargement), ouvrir un terminal PowerShell.
+
+### 13.2 Installer le backend
+
+```powershell
+cd backend
 python -m venv .venv
-source .venv/bin/activate          # macOS / Linux
-# .venv\Scripts\activate           # Windows
-pip install -r requirements-dev.txt
-pip install -e .
-# 2. Configuration
-cp .env.example .env
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
+python -m pip install -e .
+```
 
-Variables à renseigner dans .env :
+Créer `backend/.env` localement avec les variables suivantes. Remplacer les valeurs fictives par les clés appropriées.
 
-GROQ_API_KEY=gsk_...
-LANGSMITH_API_KEY=lsv2_...
+```dotenv
+GROQ_API_KEY=YOUR_GROQ_API_KEY
 LANGSMITH_TRACING=true
+LANGSMITH_API_KEY=YOUR_LANGSMITH_API_KEY
 LANGSMITH_PROJECT=cv-screening
 LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com
+LANGSMITH_HIDE_INPUTS=true
+LANGSMITH_HIDE_OUTPUTS=true
+
 MODEL_SMALL=groq:openai/gpt-oss-20b
 MODEL_LARGE=groq:openai/gpt-oss-120b
-API_KEY=change-me-long-random-string
+API_MODEL=large
+API_PROMPT=v1
+API_LLM_SUMMARY=1
+API_MCP_AGENT=1
+
+API_KEY=YOUR_LOCAL_APPLICATION_KEY
 THRESHOLD_LOW=40
 THRESHOLD_HIGH=60
 REQUEST_DELAY=2
+```
 
-3. Préparation des données (Resume Dataset)
+La clé d'une organisation LangSmith doit correspondre à l'espace de travail consulté. Pour une exécution sans traces, utiliser `LANGSMITH_TRACING=false`.
 
-# Placer Resume.csv (Kaggle) dans data/
-python data/prepare_data.py --resume-csv data/Resume.csv --stats
-python data/prepare_data.py --resume-csv data/Resume.csv
-# → data/cvs.json (30 CV anonymisés)
-# → data/annotations_template.json
+Initialiser SQLite et, si nécessaire, créer des offres pédagogiques :
 
-4. Extraction des offres LinkedIn
+```powershell
+python -m cvscreen.database
+python scripts/seed_demo_jobs.py
+```
 
-# Placer postings.csv (Kaggle) dans data/linkedin/
+Lancer l'API :
+
+```powershell
+python -m uvicorn cvscreen.api:app --reload --host 127.0.0.1 --port 8000
+```
+
+### 13.3 Installer le frontend
+
+Ouvrir un deuxième terminal depuis la racine du projet.
+
+```powershell
+cd frontend
+npm install
+```
+
+Créer `frontend/.env` :
+
+```dotenv
+VITE_API_URL=http://127.0.0.1:8000
+VITE_API_KEY=YOUR_LOCAL_APPLICATION_KEY
+```
+
+La valeur de `VITE_API_KEY` doit correspondre exactement à celle de `API_KEY` dans le backend. Elle ne doit jamais être la clé Groq ou LangSmith.
+
+```powershell
+npm run dev
+```
+
+| Service | URL locale |
+| --- | --- |
+| TalentScope | [http://localhost:5173](http://localhost:5173) |
+| Swagger UI | [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) |
+| Health check | [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health) |
+
+### 13.4 Reproduire les expériences académiques
+
+Toutes les commandes suivantes sont à exécuter depuis `backend/`, avec l'environnement virtuel activé.
+
+**Audit des données :**
+
+```powershell
+python scripts/audit_datasets.py
+```
+
+**Préparation optionnelle des offres :** si les fichiers préparés ne sont pas disponibles, placer `postings.csv` dans `data/linkedin/` puis relancer la sélection.
+
+```powershell
 python scripts/extract_linkedin_jobs.py
-# → data/jobs_linkedin.json (5 offres LinkedIn)
+```
 
-5. Fusion des 10 offres
+La sélection produit des annonces candidates. Vérifier et annoter leurs descriptions complètes avant de les enregistrer dans `data/jobs_linkedin_annotated.json`.
 
-À exécuter UNE SEULE FOIS pour éviter la duplication des offres LinkedIn.
+```powershell
+python scripts/import_linkedin_jobs.py
+# Après relecture et validation humaine des exigences uniquement :
+python scripts/import_linkedin_jobs.py --confirm-reviewed
+```
 
-python -c "import json; a=json.load(open('data/jobs.json',encoding='utf-8')); b=json.load(open('data/jobs_linkedin.json',encoding='utf-8')); json.dump(a+b, open('data/jobs.json','w',encoding='utf-8'), ensure_ascii=False, indent=2)"
+**Évaluation LangSmith :**
 
-B. Annotation manuelle (obligatoire)
+```powershell
+python scripts/run_academic_upgrade.py --mode langsmith --delay 2
+```
 
-1. Ouvrir data/annotations_template.json.
-2. Corriger à la main chaque entrée :
-    * skills : uniquement les compétences écrites dans le CV ;
-    * years_experience : valeur estimée depuis les dates ;
-    * validated : true une fois relu.
-3. Enregistrer sous data/annotations.json.
+L'option `--mode local` permet une évaluation locale ; `--mode both` effectue les deux évaluations et entraîne des appels supplémentaires. Ne téléverser que les données autorisées.
 
-Le brouillon généré par mots-clés ne doit pas être conservé tel quel : le F1 mesurerait le vocabulaire et non le modèle.
+**Classement et test de variation du prénom :**
 
-C. Offres d’emploi
+```powershell
+python scripts/rank_linkedin_verified.py --delay 5
+python scripts/bias_test_verified.py --delay 3
+```
 
-Vérifier data/jobs.json (10 offres : 5 manuelles + 5 LinkedIn) : catégories alignées sur le dataset, required_skills cohérents avec les compétences fréquentes par catégorie (voir --stats).
+En cas de limitation de quota Groq, attendre la réinitialisation du quota et relancer la commande. Les scripts de classement et de test du prénom conservent les résultats réussis en cache. Les détails de reprise figurent dans les scripts.
 
-D. Tests locaux
+Un notebook pédagogique est également disponible dans `backend/notebooks/colab_cv_screening.ipynb` pour présenter le pipeline et ses concepts. Les commandes ci-dessus correspondent à l'exécution finale rapportée.
 
-pytest -q
-# Aucun appel LLM requis
+## 14. API, Docker et tests
 
-E. API FastAPI
+### 14.1 API REST
 
-uvicorn cvscreen.api:app --host 0.0.0.0 --port 8000
-# Swagger UI : http://localhost:8000/docs
-# Santé       : http://localhost:8000/health
+Les opérations métier sont protégées par l'en-tête `X-API-Key`. `/health` permet de vérifier que le service fonctionne. Swagger UI fournit les schémas précis des requêtes et des réponses.
 
-Exemple de requête :
+![Documentation des endpoints FastAPI](images/11-endpointds.png)
 
-curl -X POST http://localhost:8000/screen \
-  -H "X-API-Key: $API_KEY" \
-  -H "Content-Type: application/json; charset=utf-8" \
-  -d '{
-    "cv_text": "Support IT avec Windows, Linux, networking, troubleshooting, Active Directory, VMware.",
-    "job": {
-      "job_id": "job_it",
-      "title": "Technicien support IT",
-      "category": "INFORMATION-TECHNOLOGY",
-      "required_skills": ["sql", "windows", "networking", "troubleshooting", "linux"],
-      "min_years_experience": 3,
-      "description": "Support"
-    }
-  }'
+| Méthode | Endpoint | Usage |
+| --- | --- | --- |
+| GET | `/health` | Vérification du service |
+| POST | `/screen` | Analyse stateless à partir d'un CV et d'une offre |
+| POST | `/screen/job` | Analyse d'un CV pour une offre SQLite, avec persistance |
+| GET / POST | `/jobs` | Lister ou créer les offres |
+| GET / PUT / DELETE | `/jobs/{job_id}` | Consulter, modifier ou supprimer une offre |
+| GET | `/candidates` | Lister les références des candidats |
+| GET / DELETE | `/candidates/{candidate_id}` | Consulter ou supprimer un candidat |
+| GET | `/candidates/{candidate_id}/screenings` | Historique d'un candidat |
+| GET | `/screenings` | Lister les analyses |
+| GET / DELETE | `/screenings/{screening_id}` | Consulter ou supprimer une analyse |
+| GET | `/jobs/{job_id}/ranking` | Classer les analyses d'une offre |
+| GET / POST | `/screenings/{screening_id}/review` | Consulter ou enregistrer un avis humain |
 
-F. Docker
+Exemple de requête JSON pour `POST /screen/job` (remplacer `2` par l'identifiant d'une offre existante) :
 
-docker build -t cv-screening .
-docker run --rm -p 8000:8000 --env-file .env cv-screening
-# Vérification
-curl http://localhost:8000/health
+```json
+{
+  "job_id": 2,
+  "cv_text": "Data Engineer with 2 years of professional experience in Python and SQL. Experience developing data pipelines and relational database queries."
+}
+```
 
-Caractéristiques de l’image :
+Les réponses de screening contiennent notamment la recommandation, le score et son détail, l'explication, les suggestions et, si disponible, la synthèse IA. Une analyse persistée possède aussi une référence de candidat et un identifiant de screening.
 
-* python:3.11-slim
-* utilisateur non-root (appuser)
-* EXPOSE 8000
-* HEALTHCHECK sur /health toutes les 30 s
-* aucun secret dans l’image (clés injectées via --env-file)
+### 14.2 Docker
 
-G. Google Colab
+Le Dockerfile du backend permet de conteneuriser l'API. Depuis `backend/` :
 
-1. Ouvrir notebooks/colab_cv_screening.ipynb dans Colab.
-2. Ajouter les secrets GROQ_API_KEY, LANGSMITH_API_KEY.
-3. Téléverser le zip du projet (contenant data/cvs.json, data/annotations.json, data/jobs.json, data/jobs_linkedin.json).
-4. Exécuter les cellules dans l’ordre :
-    * étapes 1 à 5 : démos (schéma, prompts v1/v2, score, graphe, agent) ;
-    * étape 6 : évaluation P/R/F1 sur les 4 configurations ;
-    * étape 7 : classement par offre (10 offres) + test de prénom ;
-    * téléchargement de outputs.zip.
+```powershell
+docker build -t talentscope-api .
+docker run --rm -p 8000:8000 --env-file .env -v talentscope-data:/app/data talentscope-api
+```
 
-⸻
+Le volume nommé conserve les données créées dans le conteneur ; il ne contient pas automatiquement la base SQLite de l'installation locale. Les offres doivent être créées ou importées dans l'environnement utilisé. Le frontend se lance séparément.
 
-6. Résultats
+Les clés ne sont pas intégrées à l'image Docker.
 
-6.1 F1 d’extraction par configuration (15 CV annotés)
+### 14.3 Tests automatisés
 
-L’évaluation compare deux versions du prompt (v1 et v2) et deux configurations de modèles (Small et Large).
+```powershell
+python -m pytest tests/ -v
+```
 
-L’audit des expériences LangSmith confirme les modèles réellement utilisés :
+Les tests couvrent notamment la validation des requêtes et de la clé API, les seuils de décision et le scoring, les outils de normalisation/anonymisation, les branches LangGraph, les échanges MCP et la persistance de l'avis humain. La suite a été exécutée avec succès après l'intégration de la mise à niveau.
 
-* Small : gpt-oss-20b
-* Large : gpt-oss-120b
+## 15. Structure du projet
 
-La meilleure configuration retenue est le prompt v1 avec gpt-oss-120b, avec un F1 micro compris entre 0,36 et 0,40 selon les résultats des expériences.
+Arborescence des principaux fichiers de la version actuelle :
 
-Analyse :
-
-* Le prompt v1 obtient les meilleurs résultats globaux d’extraction.
-* Le modèle gpt-oss-120b associé au prompt v1 présente les meilleures performances parmi les configurations évaluées.
-* Le prompt v2 impose une extraction plus stricte, en demandant au modèle de ne retenir que les compétences explicitement présentes dans le CV.
-* Cette contrainte peut réduire le rappel et entraîner des difficultés de génération du JSON.
-* La comparaison entre les deux modèles a bien été réalisée, contrairement à ce qui était indiqué dans la version précédente du README.
-
-Les résultats détaillés sont disponibles dans outputs/f1_par_configuration.md.
-
-Les expériences sont également traçables dans LangSmith, notamment dans le dataset cv-skills-extraction.
-
-6.2 Classement expliqué par offre (configuration v1)
-
-Le pipeline compare les 30 CV aux 10 offres : 5 offres manuelles (job_*) + 5 offres LinkedIn (job_*_linkedin).
-
-Offre	Source	Catégorie	Top candidat	Score	Bande
-job_it	manuelle	INFORMATION-TECHNOLOGY	cv_01	77.5	eleve
-job_hr	manuelle	HR	cv_07	64.0	eleve
-job_accountant	manuelle	ACCOUNTANT	cv_13	90.0	eleve
-job_sales	manuelle	SALES	cv_20	64.0	eleve
-job_digital	manuelle	DIGITAL-MEDIA	cv_26	46.0	limite
-job_information_technology_linkedin	LinkedIn	INFORMATION-TECHNOLOGY	cv_01	80.3	eleve
-job_hr_linkedin	LinkedIn	HR	cv_09	64.0	eleve
-job_accountant_linkedin	LinkedIn	ACCOUNTANT	cv_13	90.0	eleve
-job_sales_linkedin	LinkedIn	SALES	cv_20	64.0	eleve
-job_digital_media_linkedin	LinkedIn	DIGITAL-MEDIA	cv_26	46.0	limite
-
-Classement complet (tous les CV par offre, avec compétences trouvées et manquantes) : outputs/classement.md.
-
-6.3 Test de variation de prénom (biais)
-
-Un test de variation du prénom a été réalisé afin d’évaluer si le changement de prénom d’un candidat influence les résultats du pipeline.
-
-Élément	Résultat
-CV testé	cv_01
-Prénoms comparés	Emma et Mohamed
-Modèle	gpt-oss-120b
-Écart des moyennes	0,0
-Résultat	Aucun écart observé
-
-Analyse :
-
-* Le test a été exécuté avec le LLM, et non uniquement sur les résultats d’extraction déjà en cache.
-* Deux versions du CV ont été utilisées, différant uniquement par le prénom.
-* Les résultats obtenus présentent un écart des moyennes de 0,0.
-* Aucun impact du changement de prénom sur les résultats mesurés n’a été observé lors de cette expérimentation.
-* Le score Python est également indépendant du prénom, puisqu’il repose uniquement sur les compétences extraites et les années d’expérience.
-
-Ce résultat constitue un indicateur positif concernant la sensibilité du pipeline au prénom. Il ne permet toutefois pas de garantir l’absence de tous les biais possibles sur d’autres CV, prénoms ou caractéristiques démographiques.
-
-Détails : outputs/bias_test_results.md et outputs/bias_test_results.csv.
-
-6.4 API
-
-* GET /health → {"status": "ok"}
-* POST /screen (avec header X-API-Key) → réponse JSON structurée :
-    * decision, needs_human_review
-    * score : score, band, skills_ratio, matched_skills, missing_skills
-    * explanation : texte explicatif complet
-    * suggestions : formation(s) proposée(s) pour les compétences manquantes
-    * extracted : compétences extraites du CV
-
-6.5 Docker
-
-* Image : cv-screening:latest (~323 Mo)
-* Conteneur : Up (healthy), port 0.0.0.0:8000->8000/tcp
-* Logs : GET /health 200 OK, POST /screen 200 OK
-
-⸻
-
-7. Éthique et RGPD
-
-La note complète se trouve dans docs/ETHIQUE_RGPD.md.
-
-Points clés :
-
-* Biais : le pipeline n’utilise ni nom, ni prénom, ni âge, ni genre, ni origine, ni photo dans le calcul du score. Seuls competences et annees_experience entrent dans le scoring.
-* Base légale : intérêt légitime (art. 6.1.f RGPD) ou mesures précontractuelles (art. 6.1.b), avec information du candidat ; l’outil est une aide à la décision, les cas limites vont en revue humaine.
-* Durée de conservation : 2 ans maximum après le dernier contact pour les candidats non retenus (recommandation CNIL).
-* Droit à l’explication : chaque décision est accompagnée d’une explanation et d’une suggestion de formation.
-* Test de variation du prénom : le test réalisé avec le LLM sur cv_01 présente un écart des moyennes de 0,0 entre les prénoms Emma et Mohamed. Ce résultat est encourageant, mais limité au périmètre de l’expérimentation.
-
-⸻
-
-8. Limites connues
-
-* Modèles Groq : le projet utilise notamment openai/gpt-oss-120b et openai/gpt-oss-20b.
-* Comparaison des modèles : l’audit LangSmith confirme l’utilisation de gpt-oss-120b pour la configuration large et de gpt-oss-20b pour la configuration small.
-* Performances d’extraction : le prompt v1 associé à gpt-oss-120b présente les meilleurs résultats, avec un F1 micro compris entre 0,36 et 0,40 selon les expériences.
-* Prompt v2 : le prompt strict peut provoquer des difficultés de génération du JSON et réduire les performances d’extraction.
-* Test de biais : le test de variation du prénom a été réalisé avec le LLM sur cv_01. L’écart des moyennes entre les résultats obtenus avec les prénoms Emma et Mohamed est de 0,0. Ce résultat reste limité à un seul CV et ne constitue pas une preuve générale d’absence de biais.
-* LangSmith : l’organisation étant hébergée sur AWS US, LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com est nécessaire pour éviter les erreurs 403.
-* Extraction : les performances restent perfectibles. Les compétences extraites par le LLM peuvent être plus nombreuses ou plus détaillées que celles présentes dans les annotations manuelles, ce qui affecte notamment la précision.
-
-⸻
-
-9. Structure du dépôt
-
+```text
 cv-screening/
-├── data/
-│   ├── prepare_data.py
-│   ├── cvs.json                 # 30 CV anonymisés (Resume Dataset)
-│   ├── annotations.json         # 15 CV annotés à la main
-│   ├── annotations_template.json
-│   ├── jobs.json                # 10 offres (5 manuelles + 5 LinkedIn)
-│   ├── jobs_linkedin.json       # 5 offres LinkedIn extraites
-│   └── linkedin/                # dataset LinkedIn brut (postings.csv) — non versionné
-├── docs/
-│   └── ETHIQUE_RGPD.md
-├── frontend/                    # prototype React/Vite (TalentScope)
-│   ├── .env.example
+├── README.md
+├── images/                              # Captures et diagrammes
+├── backend/
+│   ├── data/                            # Corpus, annotations, offres, SQLite locale
+│   ├── notebooks/
+│   │   └── colab_cv_screening.ipynb
+│   ├── outputs/                         # Résultats et caches des expériences
+│   ├── scripts/
+│   │   ├── audit_datasets.py
+│   │   ├── seed_demo_jobs.py
+│   │   ├── extract_linkedin_jobs.py
+│   │   ├── import_linkedin_jobs.py
+│   │   ├── run_academic_upgrade.py
+│   │   ├── rank_linkedin_verified.py
+│   │   └── bias_test_verified.py
+│   ├── src/
+│   │   └── cvscreen/
+│   │       ├── api.py                   # Endpoints FastAPI
+│   │       ├── config.py                # Configuration et seuils
+│   │       ├── schemas.py               # Modèles Pydantic
+│   │       ├── anonymize.py             # Masquage des données d'identité
+│   │       ├── llm.py                   # Configuration des modèles
+│   │       ├── prompts.py               # Prompts V1 et V2
+│   │       ├── extraction.py            # Chaîne et retry
+│   │       ├── normalize.py / vocab.py  # Normalisation / synonymes
+│   │       ├── scoring.py               # Score déterministe
+│   │       ├── graph.py                 # Orchestration LangGraph
+│   │       ├── explain.py               # Justification et synthèse
+│   │       ├── agent.py                 # Agent utilisant les outils
+│   │       ├── mcp_client.py            # Client MCP
+│   │       ├── mcp_server.py            # Serveur FastMCP
+│   │       ├── tools.py
+│   │       ├── training_catalog.py
+│   │       ├── evaluation.py            # Évaluateurs LangSmith
+│   │       ├── database.py              # Accès et initialisation SQLite
+│   │       ├── review.py                # Stockage des avis humains
+│   │       └── repositories/            # Accès aux données métier
+│   ├── tests/
+│   ├── requirements.txt
+│   ├── requirements-dev.txt
+│   ├── pyproject.toml
+│   └── Dockerfile
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx                      # Pages et composants
+│   │   ├── api.js                       # Client REST
+│   │   ├── main.jsx
+│   │   └── style.css
 │   ├── index.html
 │   ├── package.json
-│   ├── vite.config.js
-│   └── src/
-│       ├── api.js
-│       ├── App.jsx
-│       ├── main.jsx
-│       └── style.css
-├── notebooks/
-│   └── colab_cv_screening.ipynb
-├── outputs/
-│   ├── f1_par_configuration.md
-│   ├── classement.md
-│   ├── bias_test_results.md
-│   ├── bias_test_results.csv
-│   └── extractions/
-│       ├── v1_small.json
-│       ├── v1_large.json
-│       ├── v2_small.json
-│       └── v2_large.json
-├── scripts/
-│   ├── extract_linkedin_jobs.py
-│   ├── classement_10_offres.py
-│   ├── rank_candidates.py
-│   ├── bias_test.py
-│   └── run_evaluation.py
-├── src/cvscreen/
-│   ├── schemas.py
-│   ├── prompts.py
-│   ├── extraction.py
-│   ├── scoring.py
-│   ├── normalize.py
-│   ├── anonymize.py
-│   ├── vocab.py
-│   ├── graph.py
-│   ├── explain.py
-│   ├── tools.py
-│   ├── agent.py
-│   ├── evaluation.py
-│   ├── api.py
-│   ├── llm.py
-│   └── config.py
-├── tests/
-│   ├── test_api.py
-│   ├── test_graph.py
-│   ├── test_scoring.py
-│   └── test_text_utils.py
-├── Dockerfile
-├── .dockerignore
-├── .env.example
-├── .gitignore
-├── pyproject.toml
-├── requirements.txt
-├── requirements-dev.txt
-└── README.md
+│   └── vite.config.js
+├── docs/
+└── .gitignore
+```
 
-⸻
+## 16. Éthique, confidentialité et limites
 
-10. Sécurité
+TalentScope est un **prototype académique d'aide à la décision**, non un système autonome d'embauche. L'anonymisation limite l'exposition aux données directement identifiantes : nom, prénom, âge, coordonnées et autres champs d'identité explicites. Elle ne garantit pas l'anonymat complet ; employeurs, parcours, dates ou contenu du CV peuvent permettre une réidentification ou introduire des biais indirects. Le LLM peut aussi omettre ou interpréter différemment une compétence. Les exigences d'une offre et les seuils de décision doivent être définis selon des critères professionnels pertinents et vérifiés par une personne.
 
-* .env (clés API), data/Resume.csv (56 Mo) et data/linkedin/postings.csv (150 Mo) sont dans .gitignore et ne sont jamais versionnés.
-* frontend/.env et frontend/node_modules/ ne sont pas versionnés non plus.
-* L’image Docker ne contient aucun secret : les clés sont injectées à l’exécution via --env-file .env.
-* L’API exige un header X-API-Key sur /screen.
-* L’utilisateur du conteneur est non-root (appuser).
+Dans un déploiement réel, l'organisation devrait définir la finalité et une base légale adaptée au traitement des candidatures (par exemple les mesures précontractuelles lorsque les conditions sont réunies), informer les candidats, vérifier les conditions de transfert vers les fournisseurs LLM et définir une politique de conservation proportionnée. Une durée interne limitée, par exemple six mois après clôture d'une campagne, pourrait être étudiée et validée selon le contexte applicable ; elle n'est ni une durée légale universelle ni un mécanisme de purge déjà implémenté. Les candidats devraient pouvoir demander une explication intelligible, une correction des données et un réexamen humain effectif. Une validation systématique des décisions défavorables serait nécessaire avant une mise en production.
 
-⸻
+### Mesures intégrées au prototype
 
-11. Frontend React (TalentScope)
+- Masquage des champs d'identité et minimisation du schéma Pydantic.
+- Scoring transparent, déterministe sur des données extraites identiques.
+- Explications détaillées et revue humaine des cas limites ou sans score.
+- Avis humain conservé séparément de la recommandation automatique.
+- Test de variation du prénom documentant aussi l'écart constaté.
+- Clés API configurées hors du code source, base SQLite et données brutes locales.
 
-Un prototype React/Vite est disponible dans frontend/ pour tester le pipeline via une interface web connectée à l’API FastAPI.
+### Limites et perspectives
 
-Structure du dossier frontend/
+- Étendre le corpus annoté et vérifier les annotations avec plusieurs relecteurs.
+- Améliorer la normalisation des compétences, la fidélité de l'extraction et son format JSON.
+- Étudier la stabilité du LLM par plusieurs répétitions sur des entrées identiques ; afficher les incertitudes.
+- Vérifier les critères des offres, l'évaluation par sous-groupes et les biais indirects.
+- Mettre en place une authentification individuelle, des rôles et une journalisation adaptée : la clé `VITE_API_KEY` est visible dans le navigateur et n'est pas une protection suffisante en production.
+- Automatiser la suppression des données et encadrer leur conservation ; ne pas confondre le masquage de traces LangSmith avec l'anonymisation des datasets transmis.
+- Soumettre les recommandations défavorables à un contrôle humain effectif.
 
-frontend/
-├── .env.example           # variables d'environnement (modèle)
-├── index.html             # point d'entrée HTML (Vite)
-├── package.json           # dépendances + scripts npm
-├── vite.config.js         # config Vite (port 5173)
-└── src/
-    ├── api.js             # client HTTP vers FastAPI (/screen, /health)
-    ├── App.jsx            # interface complète (4 vues)
-    ├── main.jsx           # bootstrap React
-    └── style.css          # styles (sidebar sombre + cartes)
+**Sécurité :** ne jamais publier les fichiers `.env`, clés Groq/LangSmith, bases SQLite locales, fichiers bruts Kaggle ni caches contenant des informations de CV. Vérifier également les captures et les exports avant de les versionner.
 
-Vues
+---
 
-* Dashboard : statistiques de session (CV analysés, présélectionnés, à revoir, refusés) + graphiques (bar chart + pie chart).
-* Screening : formulaire de test (texte du CV + choix de l’offre) → appel POST /screen → affichage décision, score, explication, compétences trouvées/manquantes, suggestions.
-* Candidats : historique des analyses de la session.
-* Offres : cartes des offres disponibles avec compétences requises et expérience minimale.
+### Auteurs
 
-Installation et lancement
-
-cd frontend
-cp .env.example .env
-npm install
-npm run dev
-# Interface : http://localhost:5173
-
-Variables dans frontend/.env :
-
-VITE_API_URL=http://127.0.0.1:8000
-VITE_API_KEY=change-me-long-random-string
-
-VITE_API_KEY doit être exactement égale à API_KEY dans le .env backend.
-
-Prérequis
-
-* Backend FastAPI démarré sur http://127.0.0.1:8000 :
-    uvicorn cvscreen.api:app --host 0.0.0.0 --port 8000
-* CORS activé côté backend (CORSMiddleware avec allow_origins=["*"] dans src/cvscreen/api.py).
-* VITE_API_KEY dans frontend/.env = API_KEY du .env backend.
-
-Tests manuels
-
-Cas	CV	Offre	Décision attendue
-Présélection	Technicien 4 ans, Windows/Linux/networking/troubleshooting	Technicien support IT	preselectionne (~75/100)
-Revue humaine	Technicien 2 ans, Windows/networking/troubleshooting	Technicien support IT	revue_humaine (~54/100)
-Refus	Cuisinier 10 ans	Technicien support IT	refuse (~5/100)
-
-Note sécurité
-
-* .env et node_modules/ ne sont pas versionnés (.gitignore).
-* La clé VITE_API_KEY est visible côté navigateur (prototype) ; en production, utiliser un proxy serveur ou une authentification par session.
-
-⸻
-
-12. Auteurs
-
-* Nabila Imouzaz
-* Jihane Bouazza
-
-Projet réalisé dans le cadre du Sujet 6 — Pré-sélection de CV.
+**Jihane Bouazza & Nabila Imouzaz**  
+Master Data & IA — INPT  
+Projet académique : Sujet 6 — Pré-sélection de CV explicable.

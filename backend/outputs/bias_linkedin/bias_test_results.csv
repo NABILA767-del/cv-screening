@@ -1,0 +1,11 @@
+﻿cv_id,job_id,first_name,anonymized_inputs_identical,status,score,decision,error
+cv_01,job_information-technology_linkedin,Emma,True,ok,60.0,preselectionne,
+cv_01,job_information-technology_linkedin,Mohamed,True,ok,60.0,preselectionne,
+cv_07,job_hr_linkedin,Emma,True,ok,25.0,refuse,
+cv_07,job_hr_linkedin,Mohamed,True,ok,25.0,refuse,
+cv_13,job_accountant_linkedin,Emma,True,ok,70.0,preselectionne,
+cv_13,job_accountant_linkedin,Mohamed,True,ok,70.0,preselectionne,
+cv_19,job_sales_linkedin,Emma,True,ok,10.0,refuse,
+cv_19,job_sales_linkedin,Mohamed,True,ok,10.0,refuse,
+cv_25,job_digital-media_linkedin,Emma,True,ok,22.9,refuse,
+cv_25,job_digital-media_linkedin,Mohamed,True,ok,35.7,refuse,
