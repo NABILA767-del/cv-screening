@@ -1,0 +1,221 @@
+{
+ "cv_01": {
+  "competences": [
+   "Windows XP",
+   "Windows Vista",
+   "Windows 7",
+   "Windows 8",
+   "Ubuntu Linux",
+   "Mac OS X",
+   "VMware",
+   "virtualization",
+   "troubleshooting hardware",
+   "troubleshooting software",
+   "network support",
+   "documentation",
+   "Active Directory",
+   "AD",
+   "asset management",
+   "automate",
+   "hardware",
+   "CSS",
+   "hard drives",
+   "Linux",
+   "Mac OS",
+   "Macintosh OS",
+   "director",
+   "meetings",
+   "Microsoft Office",
+   "Microsoft Windows",
+   "Windows",
+   "network",
+   "networking",
+   "operating systems",
+   "organizational",
+   "processes",
+   "programming",
+   "research",
+   "scheduling",
+   "supervision",
+   "phone",
+   "test equipment",
+   "troubleshooting",
+   "tutoring",
+   "Vista"
+  ],
+  "experiences": [
+   {
+    "poste": "Support & Network Services Intern",
+    "entreprise": null,
+    "duree_annees": 0.33
+   },
+   {
+    "poste": "Information Technology Lead Intern",
+    "entreprise": null,
+    "duree_annees": 1.0
+   },
+   {
+    "poste": "Information Technology Student Center Intern",
+    "entreprise": null,
+    "duree_annees": 0.33
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "Bachelor of Science Information Science & Technology",
+    "etablissement": "University of Wisconsin",
+    "annee": 2014
+   },
+   {
+    "diplome": "AAS Waukesha County Technical College IT-Computer Support Specialist",
+    "etablissement": "Waukesha County Technical College",
+    "annee": 2011
+   }
+  ],
+  "annees_experience": 1.66
+ },
+ "cv_02": {
+  "competences": [
+   "Microsoft Word",
+   "Power Point",
+   "Excel",
+   "American Sign Language",
+   "databases",
+   "access",
+   "Real-Time",
+   "website",
+   "translation"
+  ],
+  "experiences": [
+   {
+    "poste": "Provided assistance to students with weak study areas.",
+    "entreprise": "Company Name",
+    "duree_annees": 0.58
+   },
+   {
+    "poste": "Information Technology Intern",
+    "entreprise": "Company Name",
+    "duree_annees": 0.25
+   },
+   {
+    "poste": "Media Student Assistant",
+    "entreprise": "Company Name",
+    "duree_annees": 0.5
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "Information and Technology Management American Sign Language",
+    "etablissement": "Bloomsburg University of Pennsylvania",
+    "annee": 2016
+   }
+  ],
+  "annees_experience": 1.33
+ },
+ "cv_03": {
+  "error": "Sortie invalide après 3 essais : Invalid json output: \nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE "
+ },
+ "cv_07": {
+  "competences": [
+   "Word",
+   "Excel",
+   "PowerPoint",
+   "Darwin",
+   "Act",
+   "Attendance Advisor",
+   "ERP/AS400",
+   "HRIS",
+   "ADP Payroll",
+   "Paycor",
+   "Internet Explorer",
+   "Outlook",
+   "Kronos",
+   "IFAS",
+   "PeopleSoft",
+   "Epicor",
+   "Winpak",
+   "E2",
+   "WASP",
+   "ACA",
+   "AS400",
+   "benefits",
+   "benefits administration",
+   "consultation",
+   "ERP",
+   "hiring",
+   "labor relations",
+   "organization development",
+   "payroll",
+   "personnel policies",
+   "recruitment",
+   "SOX",
+   "employee handbook"
+  ],
+  "experiences": [
+   {
+    "poste": "HR Generalist",
+    "entreprise": "Company Name",
+    "duree_annees": null
+   },
+   {
+    "poste": "HR Representative",
+    "entreprise": "Company Name",
+    "duree_annees": 0.17
+   },
+   {
+    "poste": "Human Resources Coordinator",
+    "entreprise": "Company Name",
+    "duree_annees": 0.42
+   },
+   {
+    "poste": "HR Generalist",
+    "entreprise": "Company Name",
+    "duree_annees": 0.33
+   },
+   {
+    "poste": "HR Representative",
+    "entreprise": "Company Name",
+    "duree_annees": 1.25
+   },
+   {
+    "poste": "HR Manager",
+    "entreprise": "Company Name",
+    "duree_annees": 10.58
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "MBA , HR",
+    "etablissement": "Walsh College",
+    "annee": null
+   },
+   {
+    "diplome": "HR Bachelors Degree",
+    "etablissement": "Walsh College",
+    "annee": null
+   }
+  ],
+  "annees_experience": 25.08
+ },
+ "cv_08": {
+  "error": "Sortie invalide après 3 essais : Invalid json output: \nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE "
+ },
+ "cv_09": {
+  "error": "Sortie invalide après 3 essais : Invalid json output: \nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE "
+ },
+ "cv_13": {
+  "error": "Erreur LLM : RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kh29jc70fnev2h191f71vn5b` service tier `on_demand` on tokens per day (TPD): Limit 2000"
+ },
+ "cv_14": {
+  "error": "Erreur LLM : RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kh29jc70fnev2h191f71vn5b` service tier `on_demand` on tokens per day (TPD): Limit 2000"
+ },
+ "cv_15": {
+  "error": "Erreur LLM : RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kh29jc70fnev2h191f71vn5b` service tier `on_demand` on tokens per day (TPD): Limit 2000"
+ },
+ "cv_19": {
+  "error": "Erreur LLM : RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kh29jc70fnev2h191f71vn5b` service tier `on_demand` on tokens per day (TPD): Limit 2000"
+ },
+ "cv_20": {
+  "error": "Erreur LLM : RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kh29jc70fnev2h191f71vn5b` service tier `on_demand` on tokens per day (TPD): Limit 2000"
+ }
+}

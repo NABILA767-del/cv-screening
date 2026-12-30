@@ -1,0 +1,27 @@
+
+# Human verdicts are stored separately from automatic recommendations.
+class ReviewRequest(BaseModel):
+    verdict: Literal["preselectionne", "refuse"]
+    reviewer: str = Field(min_length=1, max_length=100)
+    comment: str = Field(min_length=1, max_length=1000)
+
+
+@app.get("/screenings/{screening_id}/review", dependencies=[Depends(require_api_key)])
+def screening_review_endpoint(screening_id: int):
+    try:
+        return {"review": review_repository.get_review(screening_id)}
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.post("/screenings/{screening_id}/review", status_code=201,
+          dependencies=[Depends(require_api_key)])
+def save_screening_review_endpoint(screening_id: int, req: ReviewRequest):
+    try:
+        return review_repository.save_review(screening_id, req.verdict, req.reviewer, req.comment)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except FileExistsError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc

@@ -1,0 +1,915 @@
+{
+ "cv_01": {
+  "competences": [
+   "Windows XP",
+   "Windows Vista",
+   "Windows 7",
+   "Windows 8",
+   "Ubuntu Linux",
+   "Mac OS X",
+   "Macintosh OS",
+   "VMware",
+   "virtualization",
+   "troubleshooting",
+   "network",
+   "networking",
+   "support services",
+   "documentation",
+   "communication",
+   "Active Directory",
+   "AD",
+   "asset management",
+   "automation",
+   "hardware",
+   "CSS",
+   "hard drives",
+   "Microsoft Office",
+   "operating systems",
+   "organizational",
+   "processes",
+   "programming",
+   "research",
+   "scheduling",
+   "supervision",
+   "phone",
+   "test equipment",
+   "tutoring"
+  ],
+  "experiences": [
+   {
+    "poste": "Support & Network Services Intern",
+    "entreprise": null,
+    "duree_annees": 0.33
+   },
+   {
+    "poste": "Information Technology Lead Intern",
+    "entreprise": null,
+    "duree_annees": 1.0
+   },
+   {
+    "poste": "Information Technology Student Center Intern",
+    "entreprise": null,
+    "duree_annees": 0.33
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "Bachelor of Science Information Science & Technology",
+    "etablissement": "University of Wisconsin",
+    "annee": 2014
+   },
+   {
+    "diplome": "AAS",
+    "etablissement": "Waukesha County Technical College",
+    "annee": null
+   },
+   {
+    "diplome": "IT-Computer Support Specialist",
+    "etablissement": null,
+    "annee": 2011
+   }
+  ],
+  "annees_experience": 1.66
+ },
+ "cv_02": {
+  "competences": [
+   "Microsoft Word",
+   "Power Point",
+   "Excel",
+   "American Sign Language",
+   "databases",
+   "English",
+   "access",
+   "problem solving skills",
+   "Real-Time",
+   "repairs",
+   "supervisor",
+   "translation",
+   "website",
+   "workshops",
+   "communication",
+   "customer service"
+  ],
+  "experiences": [
+   {
+    "poste": "Information Technology Intern",
+    "entreprise": "Company Name",
+    "duree_annees": 0.67
+   },
+   {
+    "poste": "Information Technology Intern",
+    "entreprise": "Company Name",
+    "duree_annees": 0.25
+   },
+   {
+    "poste": "Media Student Assistant",
+    "entreprise": "Company Name",
+    "duree_annees": 0.58
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "Information and Technology Management American Sign Language",
+    "etablissement": "Bloomsburg University of Pennsylvania",
+    "annee": 2016
+   }
+  ],
+  "annees_experience": 1.5
+ },
+ "cv_03": {
+  "competences": [
+   "Army",
+   "Cisco",
+   "counseling",
+   "customer assistance",
+   "database",
+   "documentation",
+   "Information Technology",
+   "inventory",
+   "IP",
+   "LAN",
+   "Windows 7",
+   "Network",
+   "personnel",
+   "policies",
+   "protocols",
+   "repairs",
+   "Routing",
+   "San",
+   "supervisor",
+   "test equipment",
+   "troubleshoot",
+   "WAN",
+   "SharePoint",
+   "Microsoft Excel",
+   "Project",
+   "Visio",
+   "Security",
+   "Microsoft"
+  ],
+  "experiences": [
+   {
+    "poste": "Information Technology Supervisor",
+    "entreprise": "Company Name",
+    "duree_annees": 3.33
+   },
+   {
+    "poste": "Information Technology Technician",
+    "entreprise": "Company Name",
+    "duree_annees": 2.0
+   },
+   {
+    "poste": "Radiology Technologist",
+    "entreprise": "Company Name",
+    "duree_annees": 0.33
+   },
+   {
+    "poste": "Command Post Controller",
+    "entreprise": "Company Name",
+    "duree_annees": null
+   }
+  ],
+  "formation": [],
+  "annees_experience": null
+ },
+ "cv_07": {
+  "competences": [
+   "Word",
+   "Excel",
+   "PowerPoint",
+   "Darwin",
+   "Act",
+   "Attendance Advisor",
+   "ERP/AS400",
+   "HRIS",
+   "ADP Payroll",
+   "Paycor",
+   "Internet Explorer",
+   "Outlook",
+   "Kronos",
+   "IFAS",
+   "PeopleSoft",
+   "Epicor",
+   "Winpak",
+   "E2",
+   "WASP",
+   "ACA",
+   "benefits",
+   "benefits administration",
+   "consultation",
+   "hiring",
+   "labor relations",
+   "organization development",
+   "payroll",
+   "personnel policies",
+   "recruitment",
+   "SOX",
+   "employee handbook",
+   "ERP",
+   "AS400"
+  ],
+  "experiences": [
+   {
+    "poste": "HR Generalist",
+    "entreprise": "Company Name",
+    "duree_annees": null
+   },
+   {
+    "poste": "HR Representative",
+    "entreprise": "Company Name",
+    "duree_annees": 0.17
+   },
+   {
+    "poste": "Human Resources Coordinator",
+    "entreprise": "Company Name",
+    "duree_annees": 0.42
+   },
+   {
+    "poste": "HR Generalist",
+    "entreprise": null,
+    "duree_annees": null
+   }
+  ],
+  "formation": [],
+  "annees_experience": null
+ },
+ "cv_08": {
+  "competences": [
+   "Microsoft Word",
+   "Microsoft Excel",
+   "Microsoft PowerPoint",
+   "PeopleSoft 9.1",
+   "SAP",
+   "Remedy",
+   "HR policies and procedures",
+   "New employee orientations",
+   "Staff training and development",
+   "Quantitative research",
+   "Data analysis",
+   "Customer service",
+   "Communication",
+   "Organize",
+   "Plan",
+   "Prioritize tasks",
+   "Attention to detail",
+   "Fast‑paced environment",
+   "Multicultural environment",
+   "Legal background",
+   "Interpret laws",
+   "Procedures",
+   "Policies",
+   "Processes",
+   "Client‑oriented",
+   "Results‑driven",
+   "Deadline‑oriented",
+   "Initiative",
+   "Resolve assignments",
+   "Accounting",
+   "Agency",
+   "Benefits",
+   "Clientele",
+   "Client",
+   "Clients",
+   "Database",
+   "Delivery",
+   "Department of Health",
+   "Fax",
+   "Filing",
+   "HR",
+   "Insurance",
+   "Marketing plan",
+   "Materials",
+   "Payroll",
+   "Presentations",
+   "Quality",
+   "Quality assurance",
+   "Quest",
+   "Research",
+   "Service Level Agreement",
+   "Supervision",
+   "Telephone"
+  ],
+  "experiences": [
+   {
+    "poste": "Liaison Officer",
+    "entreprise": null,
+    "duree_annees": 3.0
+   },
+   {
+    "poste": "Consultant Project Manager",
+    "entreprise": null,
+    "duree_annees": 3.0
+   },
+   {
+    "poste": "HR Customer Service Representative",
+    "entreprise": null,
+    "duree_annees": 10.0
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "Master : Business Administration",
+    "etablissement": "Southeastern University City , State , France",
+    "annee": null
+   },
+   {
+    "diplome": "Master : Private Business Law",
+    "etablissement": "Southeastern University City , State , France",
+    "annee": null
+   }
+  ],
+  "annees_experience": 16.0
+ },
+ "cv_09": {
+  "competences": [
+   "Compensation knowledge",
+   "MS Office Suite",
+   "AR/AP proficiency",
+   "Oracle knowledge",
+   "Great communication skills",
+   "Great analytical skills",
+   "New Hire Training",
+   "Filing & Records Management",
+   "Spreadsheets/Reports",
+   "Office Management",
+   "Customer Service",
+   "QuickBooks",
+   "Peachtree",
+   "New Hire paperwork",
+   "Recruitment",
+   "Onboarding",
+   "Exit interview",
+   "Background Checks",
+   "Drug tests",
+   "Phone interviews",
+   "Scheduling",
+   "Score tests administration",
+   "Job fair organization",
+   "File management",
+   "Compensation",
+   "Benefits",
+   "PTO",
+   "Timecards",
+   "Payroll processing",
+   "Hiring",
+   "Job posting",
+   "Resume review",
+   "Telephone interviews",
+   "Reference checks",
+   "Vendor relations",
+   "Invoice processing",
+   "Credit memos",
+   "Purchase orders",
+   "Expense reports",
+   "Payment transactions",
+   "Reconciliation",
+   "Ledger",
+   "Travel schedules",
+   "Trip logistics",
+   "Personnel data",
+   "Timecard evaluation",
+   "Accounting",
+   "ADP",
+   "Analytical skills",
+   "AP",
+   "AR",
+   "Billing",
+   "Call center",
+   "Interpersonal skills",
+   "Credit",
+   "Clients",
+   "Database",
+   "Detail-oriented",
+   "Employee Relations",
+   "Filing",
+   "Human Resource Management",
+   "Human Resources",
+   "Processing of invoices",
+   "Leadership",
+   "Logistics",
+   "Mentor",
+   "Organizational Development",
+   "Promotion",
+   "Spreadsheets",
+   "Telephone",
+   "Phone",
+   "Website"
+  ],
+  "experiences": [
+   {
+    "poste": "HR Assistant",
+    "entreprise": "Company Name",
+    "duree_annees": 7.0
+   },
+   {
+    "poste": "HR Assistant",
+    "entreprise": "Circle K",
+    "duree_annees": 3.67
+   },
+   {
+    "poste": "AR/AP Representative",
+    "entreprise": "Company Name",
+    "duree_annees": null
+   }
+  ],
+  "formation": [],
+  "annees_experience": null
+ },
+ "cv_13": {
+  "competences": [
+   "NetSuite",
+   "QuickBooks",
+   "Excel",
+   "Power Point",
+   "Mas 90",
+   "Oracle",
+   "Credit",
+   "Purchase Orders",
+   "Accounts Payable",
+   "Accounts Receivable",
+   "Sales Tax",
+   "Tax Returns",
+   "Collections",
+   "Litigation",
+   "Loans",
+   "Team Lead",
+   "Training",
+   "Accounting",
+   "Audits",
+   "Bank Reconciliations",
+   "Coding",
+   "Financial Reporting",
+   "Reconciliations",
+   "Accountant",
+   "Cogs",
+   "Credit Card",
+   "Documentation",
+   "Fixed Assets",
+   "GL",
+   "Inventory",
+   "Invoicing",
+   "Payroll",
+   "Receivables",
+   "Reconciling",
+   "Review Credit",
+   "Customer Accounts",
+   "Finance",
+   "Real Estate"
+  ],
+  "experiences": [
+   {
+    "poste": "Accountant",
+    "entreprise": "Company Name",
+    "duree_annees": null
+   },
+   {
+    "poste": "Sales & Use Tax Administrator",
+    "entreprise": "Company Name",
+    "duree_annees": 1.0
+   },
+   {
+    "poste": "Accounting Associate",
+    "entreprise": "Company Name",
+    "duree_annees": 2.8
+   },
+   {
+    "poste": "Government Collections Representative",
+    "entreprise": "Company Name",
+    "duree_annees": 3.75
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "Bachelor of Arts: Real Estate & Finance",
+    "etablissement": "University of Northern Iowa",
+    "annee": 2008
+   },
+   {
+    "diplome": "Associates of Applied Arts: Applied Arts",
+    "etablissement": "Hawkeye Community College",
+    "annee": 2003
+   }
+  ],
+  "annees_experience": 21.55
+ },
+ "cv_14": {
+  "competences": [
+   "Account Reconciliation",
+   "Accounting",
+   "Accounts Payable",
+   "Accounts Receivable",
+   "AR",
+   "Billing"
+  ],
+  "experiences": [],
+  "formation": [],
+  "annees_experience": null
+ },
+ "cv_15": {
+  "competences": [
+   "account reconciliations",
+   "accounting",
+   "accounts payable",
+   "Accounts Receivable",
+   "AP",
+   "Balance sheet",
+   "Bank Reconciliation",
+   "Banking",
+   "Billing",
+   "book",
+   "Com",
+   "Client",
+   "edit",
+   "Finance",
+   "Financials",
+   "financial reports",
+   "Preparing financial reports",
+   "focus",
+   "functional",
+   "General Ledger",
+   "GL",
+   "Inventory control",
+   "process invoices",
+   "Invoice Processing",
+   "invoicing",
+   "MBA",
+   "mail",
+   "office",
+   "Developer",
+   "profit and loss statement",
+   "coding",
+   "reporting",
+   "researching",
+   "SAP FI",
+   "SAP",
+   "HFM",
+   "SAP tool",
+   "SAP FI Module Diploma"
+  ],
+  "experiences": [
+   {
+    "poste": "Accountant",
+    "entreprise": "Company Name",
+    "duree_annees": null
+   },
+   {
+    "poste": "Consultant",
+    "entreprise": "Company Name",
+    "duree_annees": null
+   },
+   {
+    "poste": "Process Developer (Novartis Canada GL and AP)",
+    "entreprise": "Company Name",
+    "duree_annees": 3.75
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "MBA (Finance and IT)",
+    "etablissement": null,
+    "annee": null
+   },
+   {
+    "diplome": "B.Com (Mgt Hons)",
+    "etablissement": null,
+    "annee": null
+   },
+   {
+    "diplome": "SAP FI Module Diploma",
+    "etablissement": null,
+    "annee": null
+   }
+  ],
+  "annees_experience": 3.75
+ },
+ "cv_19": {
+  "competences": [
+   "Social media",
+   "Bilingual French",
+   "Microsoft Word",
+   "Microsoft Excel",
+   "Microsoft PowerPoint",
+   "ISAC",
+   "Dnet",
+   "Birchstreet",
+   "Bridge/MGS",
+   "Computer skills"
+  ],
+  "experiences": [
+   {
+    "poste": "Sales Coordinator",
+    "entreprise": "Company Name",
+    "duree_annees": null
+   },
+   {
+    "poste": "Sales Coordinator",
+    "entreprise": "Company Name",
+    "duree_annees": 2.83
+   },
+   {
+    "poste": "Lead Concierge",
+    "entreprise": "Company Name",
+    "duree_annees": 2.25
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "Social Science/Hospitality",
+    "etablissement": "Ashford University",
+    "annee": null
+   }
+  ],
+  "annees_experience": 5.0
+ },
+ "cv_20": {
+  "competences": [
+   "Great Communication Skills",
+   "Credit",
+   "Customer Service",
+   "English",
+   "Inventory",
+   "Negotiation",
+   "Pallet Jack",
+   "Pick",
+   "Presentation Skills",
+   "Rapport",
+   "Sales",
+   "Spanish",
+   "Phones",
+   "Bilingual"
+  ],
+  "experiences": [
+   {
+    "poste": "Sales Associate",
+    "entreprise": null,
+    "duree_annees": 1.83
+   },
+   {
+    "poste": "Produce Clerk",
+    "entreprise": null,
+    "duree_annees": 2.0
+   },
+   {
+    "poste": "Field Worker",
+    "entreprise": null,
+    "duree_annees": 2.0
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "Arvin High School",
+    "etablissement": null,
+    "annee": null
+   },
+   {
+    "diplome": "Bakersfield College",
+    "etablissement": null,
+    "annee": null
+   }
+  ],
+  "annees_experience": 5.83
+ },
+ "cv_21": {
+  "competences": [
+   "Sales expertise",
+   "Active listening",
+   "Verbal/written communication",
+   "Team player mentality",
+   "Outgoing personality",
+   "Time management ability",
+   "Enthusiasm",
+   "client",
+   "Detail oriented",
+   "Team leadership",
+   "phone"
+  ],
+  "experiences": [
+   {
+    "poste": "Sales Associate/Cashier",
+    "entreprise": "Company Name",
+    "duree_annees": 9.5
+   },
+   {
+    "poste": "Cashier",
+    "entreprise": "Company Name",
+    "duree_annees": 0.33
+   },
+   {
+    "poste": "Cashier",
+    "entreprise": "Company Name",
+    "duree_annees": 0.33
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "High School Diploma",
+    "etablissement": "Education Waynesboro Area Senior High School",
+    "annee": 2017
+   }
+  ],
+  "annees_experience": 10.16
+ },
+ "cv_25": {
+  "competences": [
+   "MS Excel",
+   "Power BI",
+   "Power Query",
+   "Power Pivot",
+   "Qlikview Desktop",
+   "Minitab",
+   "Tableau",
+   "Google Analytics",
+   "JIRA",
+   "Salesforce",
+   "TSQL",
+   "SQL",
+   "HTML",
+   "PHP",
+   "JavaScript",
+   "MS Access",
+   "MS Visio",
+   "MS Project",
+   "R",
+   "Python",
+   "budget",
+   "BI",
+   "content",
+   "clients",
+   "database",
+   "English",
+   "ETL",
+   "German",
+   "Hindi",
+   "Marketing",
+   "Market",
+   "MySQL",
+   "optimization",
+   "profit",
+   "progress",
+   "Punjabi",
+   "reporting",
+   "sales"
+  ],
+  "experiences": [
+   {
+    "poste": "Senior Digital Marketing Analyst",
+    "entreprise": "Company Name",
+    "duree_annees": 10.0
+   },
+   {
+    "poste": "Web Analyst",
+    "entreprise": "Company Name",
+    "duree_annees": 2.1
+   },
+   {
+    "poste": "Web Developer",
+    "entreprise": "Company Name",
+    "duree_annees": 3.2
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "Masters of Business Administration",
+    "etablissement": "University of Redlands",
+    "annee": 2013
+   },
+   {
+    "diplome": "Bachelor of Sciences",
+    "etablissement": "University of Hamburg",
+    "annee": 2011
+   },
+   {
+    "diplome": "College - Berufsschule City Nord",
+    "etablissement": null,
+    "annee": 2007
+   }
+  ],
+  "annees_experience": 15.3
+ },
+ "cv_26": {
+  "competences": [
+   "PPC/SEM",
+   "Lead generation",
+   "Analytics",
+   "SEO",
+   "Social media",
+   "Landing page optimization",
+   "Creative work",
+   "Digital Marketing Strategy",
+   "Search Engine Marketing",
+   "Search Engine Optimization",
+   "Social Media Marketing",
+   "Google AdWords",
+   "Google Analytics"
+  ],
+  "experiences": [
+   {
+    "poste": "Digital Marketing Specialist",
+    "entreprise": "Company Name",
+    "duree_annees": 9.5
+   },
+   {
+    "poste": "Store Manager",
+    "entreprise": "Company Name",
+    "duree_annees": 1.5
+   },
+   {
+    "poste": "Sales Representative",
+    "entreprise": "Company Name",
+    "duree_annees": 2.17
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "College",
+    "etablissement": "Mt. San Antonio College",
+    "annee": 2016
+   },
+   {
+    "diplome": "Digital Marketing Career Blueprint",
+    "etablissement": null,
+    "annee": 2017
+   }
+  ],
+  "annees_experience": 13.17
+ },
+ "cv_27": {
+  "competences": [
+   "Customer support",
+   "Multitasking",
+   "General computer repair skills",
+   "Adobe Creative Suites",
+   "Photoshop",
+   "InDesign",
+   "Microsoft Office",
+   "Google Docs",
+   "Social media",
+   "Double Click for Publishers",
+   "Google Analytics",
+   "WordPress",
+   "Live Intent",
+   "HubSpot",
+   "Basic computer skills",
+   "Inventory management",
+   "Vendor management",
+   "People management",
+   "Customer service",
+   "Communication",
+   "Time management",
+   "Collections",
+   "Basic printer repairs",
+   "Cash register",
+   "Credit card payments",
+   "Marketing campaigns",
+   "Design",
+   "Content creation",
+   "Scheduling",
+   "Video series outline",
+   "American Sign Language",
+   "Art History",
+   "Studio Art",
+   "Advertising",
+   "AD Copy",
+   "Layout 1",
+   "Media Planning",
+   "Writing for Mass Media",
+   "Media Law and Ethics",
+   "Advertising Campaigns",
+   "Advertising Media Sales",
+   "Visual Communication",
+   "Drawing",
+   "Sales",
+   "Video"
+  ],
+  "experiences": [
+   {
+    "poste": "Digital Advertising Operations Intern",
+    "entreprise": null,
+    "duree_annees": null
+   },
+   {
+    "poste": "Student Support Intern",
+    "entreprise": null,
+    "duree_annees": null
+   },
+   {
+    "poste": "Customer Service in Tasting Room",
+    "entreprise": null,
+    "duree_annees": null
+   },
+   {
+    "poste": "Supervisor / Key holder",
+    "entreprise": null,
+    "duree_annees": null
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "Bachelor of Science in Journalism and Mass Communication Advertising Art and Design",
+    "etablissement": "Texas State University",
+    "annee": 2015
+   }
+  ],
+  "annees_experience": null
+ }
+}

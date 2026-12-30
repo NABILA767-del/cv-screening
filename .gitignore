@@ -14,3 +14,22 @@ data/linkedin/companies/*
 data/linkedin/jobs/*
 
 data/linkedin/mappings/*
+
+# Local SQLite data
+backend/data/recruitment.db*
+backend/.env
+backend/.venv
+frontend/node_modules
+frontend/.env
+backend/data/recruitment.db
+backend/data/linkedin/postings.csv
+# Raw backend datasets
+backend/data/Resume.csv
+backend/data/linkedin/
+
+# Backend generated files
+backend/outputs/*.zip
+backend/outputs/*.json
+
+# Temporary upgrade installer
+talentscope-upgrade/

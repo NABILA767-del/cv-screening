@@ -1,0 +1,16 @@
+
+@lru_cache(maxsize=1)
+def get_training_provider():
+    if os.getenv("API_MCP_AGENT", "0") != "1":
+        return None
+    from .agent import make_training_agent
+    from .llm import get_llm
+    # Construct the LLM only when missing skills require tool calls.
+    def provider(skills):
+        try:
+            return make_training_agent(get_llm(os.getenv("API_MODEL", "large")))(skills)
+        except Exception:
+            from .mcp_client import get_training
+            return get_training(skills), "mcp"
+    return provider
+

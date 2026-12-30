@@ -1,0 +1,14 @@
+
+// Human review endpoints
+export async function getScreeningReview(screeningId) {
+  const { data } = await api.get(`/screenings/${screeningId}/review`, {
+    headers: { "X-API-Key": import.meta.env.VITE_API_KEY },
+  });
+  return data;
+}
+export async function submitScreeningReview(screeningId, payload) {
+  const { data } = await api.post(`/screenings/${screeningId}/review`, payload, {
+    headers: { "X-API-Key": import.meta.env.VITE_API_KEY },
+  });
+  return data;
+}

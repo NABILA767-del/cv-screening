@@ -1,0 +1,18 @@
+/* TalentScope explainability + reviewer panel */
+.analysis-panel,.review-panel{margin:20px 0;padding:16px;border:1px solid #dce4ee;border-radius:12px;background:rgba(127,150,180,.06)}
+.analysis-panel h3,.review-panel h3{margin:0 0 12px;font-size:1rem}
+.analysis-metrics{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.analysis-metrics>div{padding:12px;border-radius:9px;min-width:120px;border:1px solid #dce4ee;display:flex;flex-direction:column;gap:5px}
+.analysis-metrics b{font-size:1.2rem}
+.analysis-metrics span,.analysis-skill span{font-size:.85rem}
+.analysis-skill{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dce4ee;padding:8px 0;overflow-wrap:anywhere}
+.analysis-panel details summary{cursor:pointer}
+.review-panel label{display:flex;flex-direction:column;gap:5px;margin:12px 0;font-weight:600}
+.review-panel input,.review-panel textarea{font:inherit;width:100%;box-sizing:border-box;padding:9px;border:1px solid #bac7d5;border-radius:7px}
+.review-actions{display:flex;flex-wrap:wrap;gap:8px}
+.review-actions button{padding:9px 12px;border-radius:7px;border:1px solid transparent;cursor:pointer;font-weight:600}
+.review-accept{color:white;background:#157b55}
+.review-reject{color:#a22525;background:#fff; border-color:#edb7b7!important}
+.review-actions button:disabled{opacity:.5;cursor:not-allowed}
+.review-error{color:#a22525}
+.review-record{padding:10px;border-left:3px solid #157b55}

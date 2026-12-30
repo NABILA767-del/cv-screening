@@ -1,0 +1,179 @@
+{
+ "cv_01": {
+  "competences": [
+   "Able to research and familiarize skill sets towards core technologies based on enthusiasm, dedication, and motivation",
+   "Knowledgeable with installation and configuration of Windows-based operating systems (Windows XP, Vista, 7, and 8)",
+   "Experienced with the installation and configuration of Ubuntu Linux whilst cognizant of Mac OS X interactions",
+   "Proficient with virtualization and highly skilled with configurations inside of VMware",
+   "Skilled with troubleshooting hardware and software issues within a network and support services environment",
+   "Able to document, effectively communicate, and succeed within a group setting in order to become a superior team player",
+   "Willing to work individually whilst prioritizing tasks or projects and completing assignments based on expected deadlines",
+   "Active Directory",
+   "AD",
+   "asset management",
+   "automate",
+   "hardware",
+   "CSS",
+   "documentation",
+   "hard drives",
+   "Linux",
+   "Mac OS",
+   "Macintosh OS",
+   "director",
+   "meetings",
+   "Microsoft Office",
+   "Windows 7",
+   "Microsoft Windows",
+   "Windows",
+   "Windows XP",
+   "network and support",
+   "Network & Support",
+   "network",
+   "networking",
+   "operating systems",
+   "organizational",
+   "processes",
+   "programming",
+   "research",
+   "scheduling",
+   "supervision",
+   "phone",
+   "test equipment",
+   "troubleshooting",
+   "tutoring",
+   "Vista"
+  ],
+  "experiences": [
+   {
+    "poste": "Support & Network Services Intern",
+    "entreprise": null,
+    "duree_annees": 0.33
+   },
+   {
+    "poste": "Information Technology Lead Intern",
+    "entreprise": null,
+    "duree_annees": 1.0
+   },
+   {
+    "poste": "Information Technology Student Center Intern",
+    "entreprise": null,
+    "duree_annees": 0.33
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "Bachelor of Science Information Science & Technology",
+    "etablissement": "University of Wisconsin",
+    "annee": 2014
+   },
+   {
+    "diplome": "AAS Waukesha County Technical College",
+    "etablissement": null,
+    "annee": 2011
+   },
+   {
+    "diplome": "IT-Computer Support Specialist",
+    "etablissement": null,
+    "annee": 2011
+   }
+  ],
+  "annees_experience": 1.66
+ },
+ "cv_02": {
+  "competences": [
+   "Microsoft Word",
+   "Power Point",
+   "Excel",
+   "American Sign Language",
+   "databases",
+   "access",
+   "Real-Time",
+   "website",
+   "Computer Aided Real-Time translation (CART) system"
+  ],
+  "experiences": [
+   {
+    "poste": "Provided assistance to students with weak study areas.",
+    "entreprise": "Company Name",
+    "duree_annees": 0.58
+   },
+   {
+    "poste": "Participated in human and technology interaction management with supervisor.",
+    "entreprise": "Company Name",
+    "duree_annees": 0.25
+   },
+   {
+    "poste": "Set up and maintained the Computer Aided Real-Time translation (CART) system in classrooms and various locations around campus, when needed.",
+    "entreprise": "Company Name",
+    "duree_annees": 0.5
+   }
+  ],
+  "formation": [
+   {
+    "diplome": "Information and Technology Management American Sign Language",
+    "etablissement": "Bloomsburg University of Pennsylvania",
+    "annee": 2016
+   }
+  ],
+  "annees_experience": 1.33
+ },
+ "cv_03": {
+  "error": "Sortie invalide après 3 essais : Invalid json output: \nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE "
+ },
+ "cv_07": {
+  "competences": [
+   "Word",
+   "Excel",
+   "PowerPoint",
+   "Darwin",
+   "Act",
+   "Attendance Advisor",
+   "ERP/AS400",
+   "HRIS",
+   "ADP Payroll",
+   "Paycor",
+   "Internet Explorer",
+   "Outlook",
+   "Kronos",
+   "IFAS",
+   "PeopleSoft",
+   "Epicor",
+   "Winpak",
+   "E2",
+   "WASP",
+   "ACA",
+   "benefits",
+   "benefits administration",
+   "consultation",
+   "ERP",
+   "hiring",
+   "labor relations",
+   "organization development",
+   "payroll",
+   "personnel policies",
+   "recruitment",
+   "SOX",
+   "employee handbook"
+  ],
+  "experiences": [
+   {
+    "poste": "HR Generalist",
+    "entreprise": "Company Name - City , State",
+    "duree_annees": null
+   },
+   {
+    "poste": "HR Representative",
+    "entreprise": null,
+    "duree_annees": null
+   }
+  ],
+  "formation": [],
+  "annees_experience": null
+ },
+ "cv_08": {
+  "error": "Sortie invalide après 3 essais : Invalid json output: \nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE "
+ },
+ "cv_09": {
+  "error": "Sortie invalide après 3 essais : Invalid json output: \nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE "
+ }
+}
